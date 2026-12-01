@@ -895,7 +895,7 @@
    "foto": true,
    "texto_tg": "🐀 <b>Saí do buraco só pra te mostrar essa!</b>\n\n<b>Creatine Turbo – Sem Sabor - Pote 300g - Black Skull - Suplementação…</b>\nPor <b>R$ 25,00</b>\n💪 R$ 0,25 a dose\n\n🛒 Amazon\n👉 https://www.amazon.com.br/dp/B087WLJH8Y?tag=ratodepromoof-20\n<i>Anúncio</i>",
    "manual": false,
-   "checado": "2026-12-01T12:27:14.385966-03:00"
+   "checado": "2026-12-01T14:16:10.086439-03:00"
   },
   "3282510": {
    "titulo": "Tênis De Corrida Feminino Questar 4 Adidas",
@@ -909,7 +909,7 @@
    "foto": false,
    "texto_tg": "🐀 <b>Olha o que eu achei escondido no Mercado Livre!</b>\n\n<b>Tênis De Corrida Feminino Questar 4 Adidas</b>\nPor <b>R$ 224,00</b>\n🏷️ Testa o cupom <b>ECONOMIZE</b> no carrinho, que pode baixar mais\n\n🛒 Mercado Livre\n👉 COLE_SEU_LINK_AQUI\n<i>Anúncio</i>",
    "manual": true,
-   "checado": "2026-12-01T12:27:14.385966-03:00"
+   "checado": "2026-12-01T14:16:10.086439-03:00"
   },
   "3283834": {
    "titulo": "Creatina Soldiers Nutrition Em Pó Sem Sabor 600g",
@@ -922,6 +922,20 @@
    "msg_grupo": null,
    "foto": false,
    "texto_tg": "🐀 <b>Saí do buraco só pra te mostrar essa!</b>\n\n<b>Creatina Soldiers Nutrition Em Pó Sem Sabor 600g</b>\nPor <b>R$ 44,28</b>\n💪 R$ 0,22 a dose\n📉 Menor preço que eu já farejei\n🏷️ Testa o cupom <b>ECONOMIZE</b> no carrinho, que pode baixar mais\n\n🛒 Mercado Livre\n👉 COLE_SEU_LINK_AQUI\n<i>Anúncio</i>",
+   "manual": true,
+   "checado": "2026-12-01T14:16:10.086439-03:00"
+  },
+  "3284746": {
+   "titulo": "Proteína Black Skull Whey 100% HD em pó sabor Baunilha x 900g",
+   "slug": "proteina-black-skull-whey-100-hd-em-po-sabor-baunilha-x-900g-3284746",
+   "loja": "mercado-livre",
+   "grupo": "suplementos",
+   "preco": 86.99,
+   "cupom": null,
+   "quando": "2026-12-01T14:16:10.086439-03:00",
+   "msg_grupo": null,
+   "foto": false,
+   "texto_tg": "🐀 <b>Cheiro de oferta boa no ar!</b>\n\n<b>Proteína Black Skull Whey 100% HD em pó sabor Baunilha x 900g</b>\nPor <b>R$ 86,99</b>\n💪 R$ 2,90 a dose\n📉 Dose baratinha, do jeito que rato gosta\n🏷️ Testa o cupom <b>ECONOMIZE</b> no carrinho, que pode baixar mais\n\n🛒 Mercado Livre\n👉 COLE_SEU_LINK_AQUI\n<i>Anúncio</i>",
    "manual": true
   }
  },
@@ -1049,10 +1063,6 @@
   }
  },
  "produtos": {
-  "mercado-livre:tenis nike quest 6 feminino": {
-   "preco": 296.99,
-   "quando": "2026-11-25T13:45:25.944918-03:00"
-  },
   "mercado-livre:creatina 1kg refil 100 pura ronnie coleman": {
    "preco": 71.4,
    "quando": "2026-11-25T19:25:30.916546-03:00"
@@ -1102,8 +1112,8 @@
    "quando": "2026-11-26T16:48:15.189240-03:00"
   },
   "mercado-livre:proteina black skull whey 100 hd em po sabor baunilha x 900g": {
-   "preco": 84.0,
-   "quando": "2026-11-26T17:47:59.967127-03:00"
+   "preco": 86.99,
+   "quando": "2026-12-01T14:16:10.086439-03:00"
   },
   "mercado-livre:creatina soldiers nutrition em po sem sabor 12kg 2 unidades": {
    "preco": 63.12,
@@ -1268,10 +1278,10 @@
    "academia": 0
   },
   "2026-12-01": {
-   "total": 3,
+   "total": 4,
    "shopee": 0,
    "cupons": 1,
-   "suplementos": 2,
+   "suplementos": 3,
    "fitness": 1,
    "academia": 0
   }
@@ -1482,13 +1492,13 @@
     "loja": "Mercado Livre"
    },
    "whey": {
-    "dose": 5.7667,
-    "titulo": "Suplemento alimentar Whey Fort 3W 900g Vitafor",
-    "preco": 173.0,
+    "dose": 2.8997,
+    "titulo": "Proteína Black Skull Whey 100% HD em pó sabor Baunilha x 900g",
+    "preco": 86.99,
     "loja": "Mercado Livre"
    }
   }
  },
  "termometro_postado": "2026-12-01",
- "ultimo_post": "2026-12-01T12:27:14.385966-03:00"
+ "ultimo_post": "2026-12-01T14:16:10.086439-03:00"
 }
