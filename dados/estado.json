@@ -882,6 +882,19 @@
    "manual": true,
    "checado": "2026-12-01T00:33:44.080278-03:00",
    "esgotado": true
+  },
+  "3283276": {
+   "titulo": "Creatine Turbo – Sem Sabor - Pote 300g - Black Skull - Suplementação Para Treino, Performance, Ganho Muscular, Hipertrofia, Força E Resistência",
+   "slug": "creatine-turbo-sem-sabor-pote-300g-black-skull-suplementacao-para-treino-performance-ganho-muscular-hipertrofia-forca-e-resistencia-3283276",
+   "loja": "amazon",
+   "grupo": "suplementos",
+   "preco": 25.0,
+   "cupom": null,
+   "quando": "2026-12-01T07:54:53.555879-03:00",
+   "msg_grupo": 52,
+   "foto": true,
+   "texto_tg": "🐀 <b>Saí do buraco só pra te mostrar essa!</b>\n\n<b>Creatine Turbo – Sem Sabor - Pote 300g - Black Skull - Suplementação…</b>\nPor <b>R$ 25,00</b>\n💪 R$ 0,25 a dose\n\n🛒 Amazon\n👉 https://www.amazon.com.br/dp/B087WLJH8Y?tag=ratodepromoof-20\n<i>Anúncio</i>",
+   "manual": false
   }
  },
  "cupons": {
@@ -997,10 +1010,6 @@
   }
  },
  "produtos": {
-  "amazon:soldiers nutrition creatina monohidratada 500g": {
-   "preco": 37.9,
-   "quando": "2026-11-25T07:53:19.762952-03:00"
-  },
   "amazon:basic whey 1kg  growth supplements natural": {
    "preco": 52.42,
    "quando": "2026-11-25T08:55:00.327787-03:00"
@@ -1160,6 +1169,10 @@
   "mercado-livre:creatina integralmedica hardcore 350g": {
    "preco": 30.0,
    "quando": "2026-11-30T20:54:50.457106-03:00"
+  },
+  "amazon:creatine turbo sem sabor  pote 300g  black skull  suplementacao para t": {
+   "preco": 25.0,
+   "quando": "2026-12-01T07:54:53.555879-03:00"
   }
  },
  "dias": {
@@ -1216,6 +1229,14 @@
    "shopee": 0,
    "cupons": 0,
    "suplementos": 5,
+   "fitness": 0,
+   "academia": 0
+  },
+  "2026-12-01": {
+   "total": 1,
+   "shopee": 0,
+   "cupons": 0,
+   "suplementos": 1,
    "fitness": 0,
    "academia": 0
   }
@@ -1417,8 +1438,22 @@
     "preco": 56.0,
     "loja": "Mercado Livre"
    }
+  },
+  "2026-12-01": {
+   "creatina": {
+    "dose": 0.25,
+    "titulo": "Creatine Turbo – Sem Sabor - Pote 300g - Black Skull - Suplementação Para Treino, Performance, Ganho Muscular, Hipertrofia, Força E Resistência",
+    "preco": 25.0,
+    "loja": "Amazon"
+   },
+   "whey": {
+    "dose": 5.7667,
+    "titulo": "Suplemento alimentar Whey Fort 3W 900g Vitafor",
+    "preco": 173.0,
+    "loja": "Mercado Livre"
+   }
   }
  },
  "termometro_postado": "2026-11-30",
- "ultimo_post": "2026-11-30T20:54:50.457106-03:00"
+ "ultimo_post": "2026-12-01T07:54:53.555879-03:00"
 }
