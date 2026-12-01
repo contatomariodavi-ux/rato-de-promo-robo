@@ -894,7 +894,21 @@
    "msg_grupo": 52,
    "foto": true,
    "texto_tg": "🐀 <b>Saí do buraco só pra te mostrar essa!</b>\n\n<b>Creatine Turbo – Sem Sabor - Pote 300g - Black Skull - Suplementação…</b>\nPor <b>R$ 25,00</b>\n💪 R$ 0,25 a dose\n\n🛒 Amazon\n👉 https://www.amazon.com.br/dp/B087WLJH8Y?tag=ratodepromoof-20\n<i>Anúncio</i>",
-   "manual": false
+   "manual": false,
+   "checado": "2026-12-01T10:06:55.649627-03:00"
+  },
+  "3282510": {
+   "titulo": "Tênis De Corrida Feminino Questar 4 Adidas",
+   "slug": "tenis-de-corrida-feminino-questar-4-adidas-3282510",
+   "loja": "mercado-livre",
+   "grupo": "fitness",
+   "preco": 224.0,
+   "cupom": null,
+   "quando": "2026-12-01T10:06:55.649627-03:00",
+   "msg_grupo": null,
+   "foto": false,
+   "texto_tg": "🐀 <b>Olha o que eu achei escondido no Mercado Livre!</b>\n\n<b>Tênis De Corrida Feminino Questar 4 Adidas</b>\nPor <b>R$ 224,00</b>\n🏷️ Testa o cupom <b>ECONOMIZE</b> no carrinho, que pode baixar mais\n\n🛒 Mercado Livre\n👉 COLE_SEU_LINK_AQUI\n<i>Anúncio</i>",
+   "manual": true
   }
  },
  "cupons": {
@@ -1007,13 +1021,20 @@
    "msg_grupo": 43,
    "foto": false,
    "texto_tg": "🐀 <b>Achei cupom na Amazon!</b>\n\n<b>R$ 15 OFF</b>: Use o cupom Amazon e ganhe R$ 15 OFF em todo o site\n🏷️ Código: <b>SONHOBLACK15</b>\n\n👉 https://www.amazon.com.br/?tag=ratodepromoof-20"
+  },
+  "73043": {
+   "id": "73043",
+   "titulo": "Mercado Livre: cupom de 10% OFF em Moda acima de R$ 79",
+   "cupom": "MODODIVA",
+   "loja_param": "mercado-livre",
+   "ate": "2026-12-06T23:59:59-0300",
+   "quando": "2026-12-01T10:06:55.649627-03:00",
+   "msg_grupo": 53,
+   "foto": false,
+   "texto_tg": "🐀 <b>Achei cupom no Mercado Livre!</b>\n\n<b>10% OFF</b>: Mercado Livre: cupom de 10% OFF em Moda acima de R$ 79\n🏷️ Código: <b>MODODIVA</b>\n⏰ Vale até 06/12 às 23h59\n\n👉 https://meli.la/2sjdQAq"
   }
  },
  "produtos": {
-  "amazon:basic whey 1kg  growth supplements natural": {
-   "preco": 52.42,
-   "quando": "2026-11-25T08:55:00.327787-03:00"
-  },
   "mercado-livre:whey protein soldiers nutrition em po sabor morango x 900g": {
    "preco": 72.9,
    "quando": "2026-11-25T10:08:04.465757-03:00"
@@ -1173,6 +1194,10 @@
   "amazon:creatine turbo sem sabor  pote 300g  black skull  suplementacao para t": {
    "preco": 25.0,
    "quando": "2026-12-01T07:54:53.555879-03:00"
+  },
+  "mercado-livre:tenis de corrida feminino questar 4 adidas": {
+   "preco": 224.0,
+   "quando": "2026-12-01T10:06:55.649627-03:00"
   }
  },
  "dias": {
@@ -1233,11 +1258,11 @@
    "academia": 0
   },
   "2026-12-01": {
-   "total": 1,
+   "total": 2,
    "shopee": 0,
-   "cupons": 0,
+   "cupons": 1,
    "suplementos": 1,
-   "fitness": 0,
+   "fitness": 1,
    "academia": 0
   }
  },
@@ -1441,10 +1466,10 @@
   },
   "2026-12-01": {
    "creatina": {
-    "dose": 0.25,
-    "titulo": "Creatine Turbo – Sem Sabor - Pote 300g - Black Skull - Suplementação Para Treino, Performance, Ganho Muscular, Hipertrofia, Força E Resistência",
-    "preco": 25.0,
-    "loja": "Amazon"
+    "dose": 0.162,
+    "titulo": "Creatine Turbo 500g Refil Black Skull Usa Sem Sabor",
+    "preco": 27.0,
+    "loja": "Mercado Livre"
    },
    "whey": {
     "dose": 5.7667,
@@ -1455,5 +1480,5 @@
   }
  },
  "termometro_postado": "2026-11-30",
- "ultimo_post": "2026-12-01T07:54:53.555879-03:00"
+ "ultimo_post": "2026-12-01T10:06:55.649627-03:00"
 }
