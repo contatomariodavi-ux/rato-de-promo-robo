@@ -895,7 +895,7 @@
    "foto": true,
    "texto_tg": "🐀 <b>Saí do buraco só pra te mostrar essa!</b>\n\n<b>Creatine Turbo – Sem Sabor - Pote 300g - Black Skull - Suplementação…</b>\nPor <b>R$ 25,00</b>\n💪 R$ 0,25 a dose\n\n🛒 Amazon\n👉 https://www.amazon.com.br/dp/B087WLJH8Y?tag=ratodepromoof-20\n<i>Anúncio</i>",
    "manual": false,
-   "checado": "2026-12-01T14:16:10.086439-03:00"
+   "checado": "2026-12-01T16:07:54.059944-03:00"
   },
   "3282510": {
    "titulo": "Tênis De Corrida Feminino Questar 4 Adidas",
@@ -909,7 +909,7 @@
    "foto": false,
    "texto_tg": "🐀 <b>Olha o que eu achei escondido no Mercado Livre!</b>\n\n<b>Tênis De Corrida Feminino Questar 4 Adidas</b>\nPor <b>R$ 224,00</b>\n🏷️ Testa o cupom <b>ECONOMIZE</b> no carrinho, que pode baixar mais\n\n🛒 Mercado Livre\n👉 COLE_SEU_LINK_AQUI\n<i>Anúncio</i>",
    "manual": true,
-   "checado": "2026-12-01T14:16:10.086439-03:00"
+   "checado": "2026-12-01T16:07:54.059944-03:00"
   },
   "3283834": {
    "titulo": "Creatina Soldiers Nutrition Em Pó Sem Sabor 600g",
@@ -923,7 +923,7 @@
    "foto": false,
    "texto_tg": "🐀 <b>Saí do buraco só pra te mostrar essa!</b>\n\n<b>Creatina Soldiers Nutrition Em Pó Sem Sabor 600g</b>\nPor <b>R$ 44,28</b>\n💪 R$ 0,22 a dose\n📉 Menor preço que eu já farejei\n🏷️ Testa o cupom <b>ECONOMIZE</b> no carrinho, que pode baixar mais\n\n🛒 Mercado Livre\n👉 COLE_SEU_LINK_AQUI\n<i>Anúncio</i>",
    "manual": true,
-   "checado": "2026-12-01T14:16:10.086439-03:00"
+   "checado": "2026-12-01T16:07:54.059944-03:00"
   },
   "3284746": {
    "titulo": "Proteína Black Skull Whey 100% HD em pó sabor Baunilha x 900g",
@@ -936,6 +936,20 @@
    "msg_grupo": null,
    "foto": false,
    "texto_tg": "🐀 <b>Cheiro de oferta boa no ar!</b>\n\n<b>Proteína Black Skull Whey 100% HD em pó sabor Baunilha x 900g</b>\nPor <b>R$ 86,99</b>\n💪 R$ 2,90 a dose\n📉 Dose baratinha, do jeito que rato gosta\n🏷️ Testa o cupom <b>ECONOMIZE</b> no carrinho, que pode baixar mais\n\n🛒 Mercado Livre\n👉 COLE_SEU_LINK_AQUI\n<i>Anúncio</i>",
+   "manual": true,
+   "checado": "2026-12-01T16:07:54.059944-03:00"
+  },
+  "3283502": {
+   "titulo": "Creatine Turbo 500g Refil Black Skull Usa Sem Sabor",
+   "slug": "creatine-turbo-500g-refil-black-skull-usa-sem-sabor-3283502",
+   "loja": "mercado-livre",
+   "grupo": "suplementos",
+   "preco": 27.0,
+   "cupom": null,
+   "quando": "2026-12-01T16:07:54.059944-03:00",
+   "msg_grupo": null,
+   "foto": false,
+   "texto_tg": "🐀 <b>Farejei essa e corri pra cá!</b>\n\n<b>Creatine Turbo 500g Refil Black Skull Usa Sem Sabor</b>\nPor <b>R$ 27,00</b>\n💪 R$ 0,16 a dose\n📉 Dose baratinha, do jeito que rato gosta\n🏷️ Testa o cupom <b>ECONOMIZE</b> no carrinho, que pode baixar mais\n\n🛒 Mercado Livre\n👉 COLE_SEU_LINK_AQUI\n<i>Anúncio</i>",
    "manual": true
   }
  },
@@ -1069,7 +1083,7 @@
   },
   "mercado-livre:creatine turbo 500g refil black skull usa sem sabor": {
    "preco": 27.0,
-   "quando": "2026-11-25T20:21:17.030119-03:00"
+   "quando": "2026-12-01T16:07:54.059944-03:00"
   },
   "amazon:growth supplements  whey protein gourmet 800g growth supplements  bana": {
    "preco": 101.17,
@@ -1278,10 +1292,10 @@
    "academia": 0
   },
   "2026-12-01": {
-   "total": 4,
+   "total": 5,
    "shopee": 0,
    "cupons": 1,
-   "suplementos": 3,
+   "suplementos": 4,
    "fitness": 1,
    "academia": 0
   }
@@ -1500,5 +1514,5 @@
   }
  },
  "termometro_postado": "2026-12-01",
- "ultimo_post": "2026-12-01T14:16:10.086439-03:00"
+ "ultimo_post": "2026-12-01T16:07:54.059944-03:00"
 }
