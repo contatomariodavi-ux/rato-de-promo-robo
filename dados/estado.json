@@ -895,7 +895,7 @@
    "foto": true,
    "texto_tg": "🐀 <b>Saí do buraco só pra te mostrar essa!</b>\n\n<b>Creatine Turbo – Sem Sabor - Pote 300g - Black Skull - Suplementação…</b>\nPor <b>R$ 25,00</b>\n💪 R$ 0,25 a dose\n\n🛒 Amazon\n👉 https://www.amazon.com.br/dp/B087WLJH8Y?tag=ratodepromoof-20\n<i>Anúncio</i>",
    "manual": false,
-   "checado": "2026-12-01T10:06:55.649627-03:00"
+   "checado": "2026-12-01T12:27:14.385966-03:00"
   },
   "3282510": {
    "titulo": "Tênis De Corrida Feminino Questar 4 Adidas",
@@ -908,6 +908,20 @@
    "msg_grupo": null,
    "foto": false,
    "texto_tg": "🐀 <b>Olha o que eu achei escondido no Mercado Livre!</b>\n\n<b>Tênis De Corrida Feminino Questar 4 Adidas</b>\nPor <b>R$ 224,00</b>\n🏷️ Testa o cupom <b>ECONOMIZE</b> no carrinho, que pode baixar mais\n\n🛒 Mercado Livre\n👉 COLE_SEU_LINK_AQUI\n<i>Anúncio</i>",
+   "manual": true,
+   "checado": "2026-12-01T12:27:14.385966-03:00"
+  },
+  "3283834": {
+   "titulo": "Creatina Soldiers Nutrition Em Pó Sem Sabor 600g",
+   "slug": "creatina-soldiers-nutrition-em-po-sem-sabor-600g-3283834",
+   "loja": "mercado-livre",
+   "grupo": "suplementos",
+   "preco": 44.28,
+   "cupom": null,
+   "quando": "2026-12-01T12:27:14.385966-03:00",
+   "msg_grupo": null,
+   "foto": false,
+   "texto_tg": "🐀 <b>Saí do buraco só pra te mostrar essa!</b>\n\n<b>Creatina Soldiers Nutrition Em Pó Sem Sabor 600g</b>\nPor <b>R$ 44,28</b>\n💪 R$ 0,22 a dose\n📉 Menor preço que eu já farejei\n🏷️ Testa o cupom <b>ECONOMIZE</b> no carrinho, que pode baixar mais\n\n🛒 Mercado Livre\n👉 COLE_SEU_LINK_AQUI\n<i>Anúncio</i>",
    "manual": true
   }
  },
@@ -1035,14 +1049,6 @@
   }
  },
  "produtos": {
-  "mercado-livre:whey protein soldiers nutrition em po sabor morango x 900g": {
-   "preco": 72.9,
-   "quando": "2026-11-25T10:08:04.465757-03:00"
-  },
-  "mercado-livre:tenis nike revolution 8 feminino": {
-   "preco": 237.48,
-   "quando": "2026-11-25T11:29:56.290611-03:00"
-  },
   "mercado-livre:tenis nike quest 6 feminino": {
    "preco": 296.99,
    "quando": "2026-11-25T13:45:25.944918-03:00"
@@ -1198,6 +1204,10 @@
   "mercado-livre:tenis de corrida feminino questar 4 adidas": {
    "preco": 224.0,
    "quando": "2026-12-01T10:06:55.649627-03:00"
+  },
+  "mercado-livre:creatina soldiers nutrition em po sem sabor 600g": {
+   "preco": 44.28,
+   "quando": "2026-12-01T12:27:14.385966-03:00"
   }
  },
  "dias": {
@@ -1258,10 +1268,10 @@
    "academia": 0
   },
   "2026-12-01": {
-   "total": 2,
+   "total": 3,
    "shopee": 0,
    "cupons": 1,
-   "suplementos": 1,
+   "suplementos": 2,
    "fitness": 1,
    "academia": 0
   }
@@ -1479,6 +1489,6 @@
    }
   }
  },
- "termometro_postado": "2026-11-30",
- "ultimo_post": "2026-12-01T10:06:55.649627-03:00"
+ "termometro_postado": "2026-12-01",
+ "ultimo_post": "2026-12-01T12:27:14.385966-03:00"
 }
