@@ -27,18 +27,18 @@ mix:
 
 # Quantas ofertas de cada grupo o robô abre pra conferir a fundo em cada rodada.
 abrir_por_grupo:
-  suplementos: 12
-  fitness: 8
-  academia: 6
+  suplementos: 20
+  fitness: 12
+  academia: 10
 
 # No máximo essa % dos posts do dia pode ser da Shopee (resto: ML e Amazon).
 shopee_max_pct: 30
 
 # Quantidade de posts.
 posts_por_rodada: 1
-posts_por_dia: 10
+posts_por_dia: 18
 # Espera pelo menos isso entre uma oferta e outra, pra espalhar no dia e não virar rajada.
-intervalo_entre_posts_min: 40
+intervalo_entre_posts_min: 30
 
 # Horário em que o robô posta (horário de Brasília). Fora disso ele só confere esgotados.
 horario:
@@ -46,16 +46,18 @@ horario:
   fim: 23
 
 # Só considera ofertas postadas nas últimas X horas.
-ofertas_ate_horas: 24
+ofertas_ate_horas: 36
 
 # Não repete o mesmo produto antes de X dias (a não ser que fique 5% mais barato).
-repetir_produto_depois_de_dias: 3
+repetir_produto_depois_de_dias: 2
 
 # Por quantas horas o robô fica de olho num post pra avisar que esgotou.
 acompanhar_esgotado_horas: 72
 
 # ---------------------------------------------------------------------
 #  O QUE É OFERTA BOA
+#  Régua de "preço bom", não só de "promoção absurda": a ideia é vender.
+#  As melhores continuam saindo primeiro (ordem pela nota).
 # ---------------------------------------------------------------------
 
 # Tamanho da dose pra calcular o preço por dose.
@@ -64,24 +66,26 @@ dose_gramas:
   whey: 30
 
 # Preço máximo por dose pra valer a pena (R$).
-# Creatina R$ 0,30/dose = R$ 100 o quilo. Whey R$ 4,50/dose = R$ 135 o pote de 900g.
+# Creatina R$ 0,40/dose = R$ 133 o quilo. Whey R$ 5,00/dose = R$ 150 o pote de 900g.
+# Dentro desse teto, creatina e whey passam mesmo que já tenham sido mais baratos um dia.
 preco_max_por_dose:
-  creatina: 0.30
-  whey: 4.50
+  creatina: 0.40
+  whey: 5.00
 
 creatina_aceita_capsulas: false
 
-# Se a oferta estiver mais de X vezes acima do menor preço já registrado, descarta (1.25 = 25% acima).
-maximo_acima_do_menor_preco: 1.25
+# Se a oferta estiver mais de X vezes acima do menor preço já registrado, descarta (1.40 = 40% acima).
+# Não vale pra creatina e whey, que usam o preço por dose.
+maximo_acima_do_menor_preco: 1.40
 
 # Quando não tem histórico de preço, só passa com desconto de pelo menos X%.
-desconto_minimo_sem_historico: 40
+desconto_minimo_sem_historico: 20
 
 # Em marketplace, só vendedor verificado.
 exigir_vendedor_verificado: true
 
 # Nota mínima pra virar post (0 a ~120). Subir = mais exigente.
-nota_minima: 35
+nota_minima: 12
 
 # Onde procurar (subcategorias do Promobit).
 categorias:
@@ -90,6 +94,7 @@ categorias:
     - whey-protein
     - suplementos
     - pre-treino
+    - bcaa
   fitness:
     - calcados-masculinos
     - calcados
@@ -97,6 +102,8 @@ categorias:
     - roupas-mulheres
   academia:
     - aparelhos-acessorios-exercicio
+    - smartwatch-smartband
+    - monitores-cardiacos
 
 fitness:
   # O título precisa ter pelo menos uma dessas palavras.
@@ -154,6 +161,11 @@ academia:
     - eliptico
     - estacao de musculacao
     - balanca de bioimpedancia
+    - smartwatch
+    - smartband
+    - relogio inteligente
+    - monitor cardiaco
+    - cinta cardiaca
 
 # Marcas aceitas. Fora dessa lista, o robô não posta.
 marcas_confiaveis:
@@ -181,6 +193,15 @@ marcas_confiaveis:
     - Dark Lab
     - Bold
     - Ronnie Coleman
+    - Puravida
+    - Nutrify
+    - Iridium Labs
+    - Muscletech
+    - Ultimate Nutrition
+    - Dr. Peanut
+    - Dr Peanut
+    - Sanavita
+    - Equaliv
   fitness:
     - Nike
     - Adidas
@@ -248,8 +269,8 @@ cupom_ml_automatico:
   academia: [esporte]
 
 # ---------------------------------------------------------------------
-#  TERMÔMETRO: uma vez por dia o Rato diz se creatina e whey estão baratos
-#  ou se é pra segurar a carteira ("não compra agora que tá caro").
+#  TERMÔMETRO: uma vez por dia o Rato chama pra comprar quando creatina ou whey
+#  estão em preço bom. Quando tá caro ele não fala nada (nada de "não compra").
 # ---------------------------------------------------------------------
 termometro:
   ligado: true

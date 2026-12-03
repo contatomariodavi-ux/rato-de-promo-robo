@@ -1,9 +1,10 @@
 """Análise das ofertas: tipo de produto, peso, preço por dose, filtros e nota.
 
-A ideia é simples: só passa oferta que é boa de verdade.
-- Creatina e whey: preço por dose abaixo do teto da config e marca confiável.
-- Tudo: preço perto do menor já registrado (histórico de preço do Promobit).
-- Sem histórico: só passa com desconto alto e aprovação da galera.
+A régua é de "preço bom", pra vender: as melhores ganham nota maior e saem primeiro.
+- Creatina e whey: preço por dose abaixo do teto da config e marca confiável
+  (o histórico só dá ponto extra, não reprova).
+- O resto: preço não muito acima do menor já registrado (histórico do Promobit).
+- Sem histórico: passa com um desconto razoável.
 """
 from __future__ import annotations
 
@@ -160,15 +161,15 @@ def avaliar(oferta: dict, detalhes: dict | None, grupo: str, cfg: dict) -> Avali
         menor_de_sempre = q_min is not None and q_min <= 1.03
         if r > 1.0 and not (menor_de_sempre and r <= 1.25):
             return _rejeita(av, f"dose cara: R$ {av.preco_dose:.2f}")
-        if r <= 0.7:
+        if r <= 0.6:
             av.nota += 40
-        elif r <= 0.85:
+        elif r <= 0.75:
             av.nota += 28
         elif r <= 1.0:
             av.nota += 15
         av.nota += 10  # foco do grupo: whey e creatina
         av.motivos.append(f"dose R$ {av.preco_dose:.2f}")
-        if r <= 0.8:
+        if r <= 0.65:
             av.destaque = "Uma das doses mais baratas do mercado"
 
     # ---- histórico de preço
@@ -181,7 +182,9 @@ def avaliar(oferta: dict, detalhes: dict | None, grupo: str, cfg: dict) -> Avali
             av.destaque = av.destaque or "Pertinho do menor preço já registrado"
         elif q_min <= 1.12:
             av.nota += 12
-        elif q_min > cfg["maximo_acima_do_menor_preco"]:
+        elif q_min <= 1.25:
+            av.nota += 6
+        elif q_min > cfg["maximo_acima_do_menor_preco"] and tipo not in ("creatina", "whey"):
             return _rejeita(av, f"caro perto do histórico (menor já visto R$ {ref_min:.2f})")
         if ref_max > preco:
             av.nota += min(20.0, (1 - preco / ref_max) * 50)

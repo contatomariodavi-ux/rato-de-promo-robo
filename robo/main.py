@@ -421,7 +421,7 @@ def postar_cupons(pb: Promobit, tg: Telegram, estado: dict, cfg: dict, segredos:
 
 # ------------------------------------------------------------------ termômetro
 def postar_termometro(tg: Telegram, estado: dict, cfg: dict, agora: datetime, admin, grupo_tg) -> None:
-    """Uma vez por dia: diz se creatina e whey estão baratos ou se é pra segurar a carteira."""
+    """Uma vez por dia: chama pra comprar creatina e whey quando estão em preço bom (se tá caro, fica quieto)."""
     tcfg = cfg.get("termometro") or {}
     hoje = agora.date().isoformat()
     if not tcfg.get("ligado", True) or agora.hour < int(tcfg.get("hora", 12)):
@@ -439,6 +439,9 @@ def postar_termometro(tg: Telegram, estado: dict, cfg: dict, agora: datetime, ad
         print("Termômetro: sem preço de creatina nem de whey pra comparar hoje.")
         return
     textos = posts.montar_termometro(linhas, cfg)
+    if textos is None:
+        print("Termômetro: creatina e whey caros agora; não posto nada.")
+        return
     if grupo_tg:
         tg.mensagem(grupo_tg, textos["telegram"], previa=False)
     if admin:

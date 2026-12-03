@@ -173,13 +173,19 @@ _PRODUTO = {
 }
 
 
-def montar_termometro(linhas: dict, cfg: dict) -> dict:
-    """linhas: {tipo: {dose, titulo, preco, loja}} com o menor preço por dose do dia."""
+def montar_termometro(linhas: dict, cfg: dict) -> dict | None:
+    """linhas: {tipo: {dose, titulo, preco, loja}} com o menor preço por dose do dia.
+
+    Só chama pra comprar: produto que tá caro fica de fora, e se tudo tiver caro
+    não sai termômetro nenhum (retorna None). Nada de "não compra".
+    """
     blocos, status = [], []
     for tipo, r in linhas.items():
         nome, g, emoji = _PRODUTO[tipo]
         teto = float(cfg["preco_max_por_dose"][tipo])
         dose = float(r["dose"])
+        if dose > teto:
+            continue
         if tipo == "creatina":
             extra = f" ({brl(dose * 1000 / cfg['dose_gramas'][tipo])} o quilo)"
         else:
@@ -187,33 +193,16 @@ def montar_termometro(linhas: dict, cfg: dict) -> dict:
         if dose <= teto * 0.85:
             status.append("verde")
             cab = f"🟢 *Tá barat{g}, pode comprar!*"
-            fim = None
-        elif dose <= teto:
-            status.append("amarelo")
-            cab = "🟡 *Preço ok*, compra se tiver precisando"
-            fim = None
         else:
-            status.append("vermelho")
-            cab = f"🔴 *Tá car{g}, não compra agora!*"
-            fim = f"Bom mesmo é até {brl(teto)} a dose."
-        bloco = [f"{emoji} *{nome}*: {cab}",
-                 f"O melhor preço que eu achei foi {brl(dose)} a dose{extra}."]
-        if fim:
-            bloco.append(fim)
-        blocos.append("\n".join(bloco))
+            status.append("amarelo")
+            cab = f"🟡 *Preço bom*, dá pra garantir {'a sua' if g == 'a' else 'o seu'}"
+        blocos.append("\n".join([f"{emoji} *{nome}*: {cab}",
+                                 f"Achei a {brl(dose)} a dose{extra}."]))
 
-    if all(s == "vermelho" for s in status):
-        topo = "🐀 *Galera, segura a carteira!*"
-        rodape = "Quando baixar eu aviso aqui. Rato esperto não paga caro 🐀"
-    elif all(s == "verde" for s in status):
-        topo = "🐀 *Hora de encher o pote!*"
-        rodape = "As melhores ofertas eu posto aqui ao longo do dia 🐀"
-    elif "vermelho" in status:
-        topo = "🐀 *Termômetro do Rato*"
-        rodape = "O que tá caro eu aviso aqui quando baixar. Rato esperto não paga caro 🐀"
-    else:
-        topo = "🐀 *Termômetro do Rato*"
-        rodape = "As melhores ofertas eu posto aqui ao longo do dia 🐀"
+    if not blocos:
+        return None
+    topo = "🐀 *Hora de encher o pote!*" if all(s == "verde" for s in status) else "🐀 *Termômetro do Rato*"
+    rodape = "As melhores ofertas eu posto aqui ao longo do dia 🐀"
     texto = "\n\n".join([topo] + blocos + [rodape])
     return {"whatsapp": texto, "telegram": _wa_para_html(texto)}
 

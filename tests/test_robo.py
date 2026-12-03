@@ -80,9 +80,24 @@ def test_tenis_bom_passa_e_chinelo_nao():
     assert not ruim.aprovada
 
 
-def test_fitness_sem_historico_precisa_de_desconto_alto():
-    fraco = analise.avaliar(oferta("Legging Live! Fit", 99, desc=20), {}, "fitness", CFG)
+def test_creatina_com_dose_boa_passa_mesmo_acima_do_menor_historico():
+    # caso real de 03/12: Dark Lab 1kg a R$ 55,19, já tinha sido R$ 43 um dia
+    av = analise.avaliar(oferta("Creatina Monohidratada 1kg 100% Pura - Dark Lab", 55.19), det(43, 120),
+                         "suplementos", CFG)
+    assert av.aprovada, av.rejeitada
+
+
+def test_whey_em_preco_bom_passa():
+    av = analise.avaliar(oferta("Whey Protein Concentrado 900g Max Titanium", 129.9), det(99, 189),
+                         "suplementos", CFG)
+    assert av.aprovada, av.rejeitada
+
+
+def test_fitness_sem_historico_precisa_de_desconto():
+    fraco = analise.avaliar(oferta("Legging Live! Fit", 99, desc=10), {}, "fitness", CFG)
     assert not fraco.aprovada
+    medio = analise.avaliar(oferta("Tenis Nike Run Defy Feminino", 263.15, desc=25), {}, "fitness", CFG)
+    assert medio.aprovada, medio.rejeitada
     forte = analise.avaliar(oferta("Legging Live! Fit", 99, desc=55, likes=5, status="TOP_OFFER"), {}, "fitness", CFG)
     assert forte.aprovada, forte.rejeitada
 
@@ -201,29 +216,33 @@ def test_titulo_arrumado():
     assert "*Whey Protein Gold Standard 100% 2,27kg - Optimum Nutrition*" in t2["whatsapp"]
 
 
-def test_termometro_caro_e_barato(capsys):
+def test_termometro_so_chama_pra_comprar(capsys):
     from datetime import datetime
     from robo.main import TZ, postar_termometro, registrar_termometro
     from robo.telegram import Telegram
 
     agora = datetime(2026, 11, 18, 12, 30, tzinfo=TZ)
     estado = {}
-    registrar_termometro(estado, oferta("Creatina Monohidratada 1kg Max Titanium", 129.9, loja="amazon"), CFG, agora)
-    registrar_termometro(estado, oferta("Creatina Monohidratada 1kg Growth", 119.9, loja="amazon"), CFG, agora)
+    registrar_termometro(estado, oferta("Creatina Monohidratada 1kg Max Titanium", 189.9, loja="amazon"), CFG, agora)
+    registrar_termometro(estado, oferta("Creatina Monohidratada 1kg Growth", 179.9, loja="amazon"), CFG, agora)
     registrar_termometro(estado, oferta("Whey Protein Concentrado 900g Dux", 99.0, loja="mercado-livre"), CFG, agora)
     registrar_termometro(estado, oferta("Creatina Marca Desconhecida 1kg", 40.0, loja="amazon"), CFG, agora)
     dia = estado["termometro"]["2026-11-18"]
-    assert dia["creatina"]["dose"] == pytest.approx(119.9 / (1000 / 3), abs=1e-3)  # a desconhecida não conta
+    assert dia["creatina"]["dose"] == pytest.approx(179.9 / (1000 / 3), abs=1e-3)  # a desconhecida não conta
     postar_termometro(Telegram(None, teste=True), estado, CFG, agora, "ADMIN", "GRUPO")
     saida = capsys.readouterr().out
-    assert "Termômetro do Rato" in saida and "Tá cara, não compra agora!" in saida and "R$ 119,90 o quilo" in saida
-    assert "Tá barato, pode comprar!" in saida
+    assert "Tá barato, pode comprar!" in saida  # whey barato aparece
+    assert "Creatina" not in saida  # creatina cara fica de fora
+    for proibido in ("não compra", "segura a carteira", "Tá cara"):
+        assert proibido not in saida
     assert estado["termometro_postado"] == "2026-11-18"
     postar_termometro(Telegram(None, teste=True), estado, CFG, agora, "ADMIN", "GRUPO")  # não repete no dia
-    assert "Termômetro do Rato" not in capsys.readouterr().out
+    de_novo = capsys.readouterr().out
+    assert "Termômetro" not in de_novo and "encher o pote" not in de_novo
 
-    tudo_caro = posts.montar_termometro({"creatina": {"dose": 0.40}, "whey": {"dose": 5.5}}, CFG)["whatsapp"]
-    assert tudo_caro.startswith("🐀 *Galera, segura a carteira!*")
+    assert posts.montar_termometro({"creatina": {"dose": 0.60}, "whey": {"dose": 7.0}}, CFG) is None
+    meio = posts.montar_termometro({"creatina": {"dose": 0.38}}, CFG)["whatsapp"]
+    assert "Preço bom" in meio and "a sua" in meio
 
 
 def test_academia_sem_lista_de_marca():
