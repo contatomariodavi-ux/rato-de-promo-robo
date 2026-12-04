@@ -1,35 +1,31 @@
-import json, re, sys
+import re, sys, json
 sys.path.insert(0, ".")
+import requests
 from robo.promobit import Promobit
 pb = Promobit(pausa=0.3)
-achou = 0
-for sc in ("calcados", "creatina", "smartwatch-smartband"):
-    for o in pb.ofertas(sc):
-        if o.get("storeParam") != "mercado-livre":
-            continue
-        print("=== ", o["offerTitle"][:60])
-        print("offer keys:", sorted(o.keys()))
+for o in pb.ofertas("creatina"):
+    if o.get("storeParam") == "mercado-livre":
         st, det = pb.detalhes(o["offerSlug"])
-        d = json.dumps(det or {}, ensure_ascii=False)
-        print("det keys:", sorted((det or {}).keys()))
-        for m in set(re.findall(r'https?://[^"\\ ]*(?:mercadoliv|mercadolib|meli)[^"\\ ]*', d))[:8] if False else list(set(re.findall(r'https?://[^"\\ ]*(?:mercadoliv|mercadolib|meli)[^"\\ ]*', d)))[:8]:
-            print("  det url:", m[:200])
-        print("  MLB in det:", list(set(re.findall(r"MLB-?\d{6,}", d)))[:5])
-        for k in ("offerLink", "offerUrl", "storeLink", "link", "url", "offerStoreUrl"):
-            if (det or {}).get(k): print("  det", k, str(det[k])[:200])
+        print("aliasUrl:", (det or {}).get("aliasUrl"), "| instr:", str((det or {}).get("offerInstructions"))[:200])
         u = pb.link_da_loja(o["offerId"], o.get("storeDomain", ""))
-        print("  saida:", (u or "")[:220])
-        if u:
-            r = pb.s.get(u, allow_redirects=False, timeout=20)
-            print("  social status", r.status_code, "loc", (r.headers.get("Location") or "")[:200])
-            t = r.text or ""
-            print("  len", len(t), "MLB:", list(dict.fromkeys(re.findall(r"MLB-?\d{6,}", t)))[:8])
-            for pat in (r'"permalink":"([^"]+)"', r'<link rel="canonical" href="([^"]+)"', r'og:url" content="([^"]+)"',
-                        r'(https://(?:www|produto)\.mercadolivre\.com\.br/[^"\\ <>]*MLB[^"\\ <>]*)'):
-                mm = re.findall(pat, t)
-                if mm: print("  ", pat[:25], [x[:180] for x in mm[:3]])
-            r2 = pb.s.get(u, allow_redirects=True, timeout=20)
-            print("  final:", r2.url[:220], r2.status_code)
-        achou += 1
-        if achou >= 3: sys.exit(0)
+        r = pb.s.get(u, allow_redirects=True, timeout=20)
+        print("SOCIAL HTML:", r.text[:1200])
         break
+DESK = {"User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0 Safari/537.36",
+        "Accept-Language": "pt-BR,pt;q=0.9", "Accept": "text/html,application/xhtml+xml"}
+for url in ("https://lista.mercadolivre.com.br/creatina_Discount_5-100_NoIndex_True",
+            "https://lista.mercadolivre.com.br/tenis-corrida",
+            "https://www.mercadolivre.com.br/ofertas?category=MLB1276",
+            "https://www.mercadolivre.com.br/ofertas"):
+    try:
+        r = requests.get(url, headers=DESK, timeout=25)
+    except Exception as e:
+        print(url, "ERRO", e); continue
+    t = r.text
+    print("\n###", url, r.status_code, len(t), r.url[:120])
+    links = list(dict.fromkeys(re.findall(r'https://(?:www|produto)\.mercadolivre\.com\.br/[^"\\ <>]*?MLB-?\d{6,}[^"\\ <>#]*', t)))
+    print("links:", len(links)); [print("  ", l[:170]) for l in links[:4]]
+    print("price markers:", t.count("andes-money-amount__fraction"), "poly:", t.count("poly-card"), "discount:", len(re.findall(r"\d+% OFF", t)))
+    i = t.find("poly-card")
+    if i > 0: print("SAMPLE:", re.sub(r"\s+", " ", t[i:i+2500])[:2500])
+    if r.status_code != 200 or not links: print("HEAD:", re.sub(r"\s+", " ", t[:600]))
