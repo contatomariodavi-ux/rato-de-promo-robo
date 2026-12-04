@@ -114,27 +114,44 @@ def descobrir_matt_ml(link_padrao: str | None, sessao=None, saltos: int = 6) -> 
 
 
 _DEEPLINK = re.compile(r"adj\.st/[^\"\s<>]*?[?&]url=([^\"&\s<>]+)")
-_PRECO_OG = re.compile(r'og:title" content="[^"]*?- R\$\s?([\d.]+(?:,\d{1,2})?)"')
+_TITULO_OG = re.compile(r'og:title" content="([^"]+)"')
+_PRECO = re.compile(r"\s-\s*R\$\s?([\d.]+(?:,\d{1,2})?)\s*$")
+_PALAVRA = re.compile(r"[a-z0-9]{3,}")
+_VAZIAS = {"com", "sem", "para", "por", "the", "and", "original", "unidade", "unidades", "sabor"}
+
+
+def _palavras(texto: str) -> set[str]:
+    import unicodedata
+    t = unicodedata.normalize("NFKD", texto or "").encode("ascii", "ignore").decode().lower()
+    return {w for w in _PALAVRA.findall(t) if w not in _VAZIAS}
 
 
 def ler_pagina_social_ml(html: str) -> tuple[str | None, float | None]:
-    """A página /social/... do ML (link de afiliado de quem postou a oferta) traz escondido o link
-    do produto e o preço atual. Devolve (link_do_produto, preco_atual)."""
+    """A página /social/... do ML (link de afiliado de quem postou a oferta) traz o produto principal
+    e várias recomendações. Devolve (link_do_produto_principal, preco_atual); o link só vem se o
+    endereço bater com o nome do produto da página (senão é recomendação, e o robô não arrisca)."""
     t = (html or "").replace("\\u002F", "/").replace("\\u0026", "&").replace("&amp;", "&")
-    url = None
-    m = _DEEPLINK.search(t)
+    titulo, preco = "", None
+    m = _TITULO_OG.search(t)
     if m:
-        candidato = unquote(m.group(1))
-        if eh_produto_ml(candidato):
-            url = candidato
-    preco = None
-    p = _PRECO_OG.search(t)
-    if p:
-        try:
-            preco = float(p.group(1).replace(".", "").replace(",", "."))
-        except ValueError:
-            preco = None
-    return url, preco
+        titulo = m.group(1)
+        p = _PRECO.search(titulo)
+        if p:
+            try:
+                preco = float(p.group(1).replace(".", "").replace(",", "."))
+            except ValueError:
+                preco = None
+            titulo = titulo[:p.start()]
+    alvo = _palavras(titulo)
+    melhor, nota_melhor = None, 0.0
+    for bruto in dict.fromkeys(_DEEPLINK.findall(t)):
+        url = unquote(bruto)
+        if not eh_produto_ml(url) or not alvo:
+            continue
+        nota = len(alvo & _palavras(urlsplit(url).path.replace("-", " "))) / len(alvo)
+        if nota > nota_melhor:
+            melhor, nota_melhor = url, nota
+    return (melhor if nota_melhor >= 0.5 else None), preco
 
 
 def eh_produto_ml(url: str | None) -> bool:

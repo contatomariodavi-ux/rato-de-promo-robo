@@ -329,14 +329,18 @@ def test_link_ml_automatico():
 
 
 def test_pagina_social_do_ml():
-    html = ('<meta property="og:title" content="Tênis Moleca Napa Sardenha Casual Feminino - R$ 1.056,42"/>'
-            '"url":"https:\\u002F\\u002Fddnf.adj.st\\u002Fwebview\\u002F?adj_campaign=social&url=https%3A%2F%2F'
-            'produto.mercadolivre.com.br%2FMLB-5396847010-tnis-moleca-_JM%3Fmatt_tool%3D76706625%26matt_word%3Dpromobit'
-            '&adj_t=x"')
-    url, preco = afiliados.ler_pagina_social_ml(html)
+    rec = ('"url":"https:\\u002F\\u002Fddnf.adj.st\\u002Fwebview\\u002F?adj_t=y&url=https%3A%2F%2Fwww.mercadolivre.com.br'
+           '%2Fkappa-zenit-masculino-k135-padrao%2Fp%2FMLB81297504&adj_t=x"')
+    principal = ('"url":"https:\\u002F\\u002Fddnf.adj.st\\u002Fwebview\\u002F?adj_campaign=social&url=https%3A%2F%2F'
+                 'produto.mercadolivre.com.br%2FMLB-5396847010-tnis-moleca-napa-sardenha-casual-feminino-_JM'
+                 '%3Fmatt_tool%3D76706625%26matt_word%3Dpromobit&adj_t=x"')
+    og = '<meta property="og:title" content="Tênis Moleca Napa Sardenha Casual Feminino - R$ 1.056,42"/>'
+    url, preco = afiliados.ler_pagina_social_ml(og + rec + principal)
     assert preco == 1056.42
     assert url.startswith("https://produto.mercadolivre.com.br/MLB-5396847010")
     link = afiliados.gerar("mercado-livre", url, "x", {}, {"matt_tool": "33947032", "matt_word": "mariodavisaraiva"})
-    assert link.url == ("https://produto.mercadolivre.com.br/MLB-5396847010-tnis-moleca-_JM"
+    assert link.url == ("https://produto.mercadolivre.com.br/MLB-5396847010-tnis-moleca-napa-sardenha-casual-feminino-_JM"
                         "?matt_tool=33947032&matt_word=mariodavisaraiva")
+    # só recomendação de outro produto: não arrisca
+    assert afiliados.ler_pagina_social_ml(og + rec) == (None, 1056.42)
     assert afiliados.ler_pagina_social_ml("<html></html>") == (None, None)

@@ -285,6 +285,10 @@ def preparar_oferta(item, pb: Promobit, estado: dict, cfg: dict, segredos: dict,
             url_saida = produto
     matt = matt_ml(pb, estado, cfg) if loja == "mercado-livre" else None
     link = afiliados.gerar(loja, url_saida, o["offerTitle"], segredos, matt)
+    if link.manual and loja == "mercado-livre" and matt:
+        print(f"  ✗ não achei o link certo do produto no ML, pulei: {o['offerTitle'][:50]}")
+        estado.setdefault("descartados", {})[str(o["offerId"])] = agora.isoformat()
+        return None
     print(f"  link: {link.url or ('MANUAL ← ' + str(url_saida))[:160]}")
     return item, link
 
