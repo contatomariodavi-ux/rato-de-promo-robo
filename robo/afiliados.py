@@ -126,9 +126,15 @@ def _palavras(texto: str) -> set[str]:
     return {w for w in _PALAVRA.findall(t) if w not in _VAZIAS}
 
 
-def ler_pagina_social_ml(html: str) -> tuple[str | None, float | None]:
+def parecidos(a: str, b: str) -> float:
+    """Quanto do nome `a` aparece no nome `b` (0 a 1)."""
+    pa = _palavras(a)
+    return len(pa & _palavras(b)) / len(pa) if pa else 0.0
+
+
+def ler_pagina_social_ml(html: str) -> tuple[str | None, float | None, str]:
     """A página /social/... do ML (link de afiliado de quem postou a oferta) traz o produto principal
-    e várias recomendações. Devolve (link_do_produto_principal, preco_atual); o link só vem se o
+    e várias recomendações. Devolve (link_do_produto_principal, preco_atual, nome); o link só vem se o
     endereço bater com o nome do produto da página (senão é recomendação, e o robô não arrisca)."""
     t = (html or "").replace("\\u002F", "/").replace("\\u0026", "&").replace("&amp;", "&")
     titulo, preco = "", None
@@ -151,7 +157,7 @@ def ler_pagina_social_ml(html: str) -> tuple[str | None, float | None]:
         nota = len(alvo & _palavras(urlsplit(url).path.replace("-", " "))) / len(alvo)
         if nota > nota_melhor:
             melhor, nota_melhor = url, nota
-    return (melhor if nota_melhor >= 0.5 else None), preco
+    return (melhor if nota_melhor >= 0.5 else None), preco, titulo.strip()
 
 
 def eh_produto_ml(url: str | None) -> bool:

@@ -274,7 +274,11 @@ def preparar_oferta(item, pb: Promobit, estado: dict, cfg: dict, segredos: dict,
         url_saida = pb.link_curto_resolvido(url_saida)
     if loja == "mercado-livre" and url_saida and "/social/" in url_saida:
         r = pb._get(url_saida)
-        produto, preco_atual = afiliados.ler_pagina_social_ml(r.text if r is not None else "")
+        produto, preco_atual, nome = afiliados.ler_pagina_social_ml(r.text if r is not None else "")
+        if nome and afiliados.parecidos(o["offerTitle"], nome) < 0.4:
+            print(f"  ✗ link do Promobit leva pra outro produto ({nome[:40]}), pulei: {o['offerTitle'][:50]}")
+            estado.setdefault("descartados", {})[str(o["offerId"])] = agora.isoformat()
+            return None
         tolerancia = 1 + float(cfg.get("tolerancia_preco_ml_pct", 10)) / 100
         if preco_atual and not o.get("offerCoupon") and preco_atual > float(o["offerPrice"]) * tolerancia:
             print(f"  ✗ preço subiu no ML: R$ {preco_atual:.2f} (oferta era R$ {o['offerPrice']}), pulei: "
