@@ -3,8 +3,9 @@
 A régua é de "preço bom", pra vender: as melhores ganham nota maior e saem primeiro.
 - Creatina e whey: preço por dose abaixo do teto da config e marca confiável
   (o histórico só dá ponto extra, não reprova).
-- O resto: preço não muito acima do menor já registrado (histórico do Promobit).
-- Sem histórico: passa com um desconto razoável.
+- O resto: pelo menos o desconto mínimo da config (5%) ou preço perto do menor já
+  registrado, sem estar muito acima do histórico (pra barrar preço maquiado).
+- Sem histórico: passa com o desconto mínimo.
 """
 from __future__ import annotations
 
@@ -141,6 +142,26 @@ def triagem(oferta: dict, grupo: str, cfg: dict) -> Avaliacao:
     return av
 
 
+def desconto_minimo(cfg: dict) -> float:
+    return float(cfg.get("desconto_minimo", cfg.get("desconto_minimo_sem_historico", 5)))
+
+
+def desconto_real(oferta: dict, detalhes: dict | None) -> float:
+    """Maior desconto entre o anunciado e o calculado pelo maior preço já registrado (em %)."""
+    preco = float(oferta.get("offerPrice") or 0)
+    anunciado = float(oferta.get("offerDiscontPercentage") or 0)
+    ref_max = float(((detalhes or {}).get("referencePrices") or {}).get("maxPrice") or 0)
+    pelo_historico = (1 - preco / ref_max) * 100 if ref_max > preco > 0 else 0.0
+    return max(anunciado, pelo_historico)
+
+
+def exige_verificado(cfg: dict, grupo: str) -> bool:
+    regra = cfg.get("exigir_vendedor_verificado", True)
+    if isinstance(regra, dict):
+        return bool(regra.get(grupo, False))
+    return bool(regra)
+
+
 def avaliar(oferta: dict, detalhes: dict | None, grupo: str, cfg: dict) -> Avaliacao:
     """Dá nota pra oferta. `detalhes` é a página da oferta (pode ser None)."""
     av = triagem(oferta, grupo, cfg)
@@ -153,13 +174,15 @@ def avaliar(oferta: dict, detalhes: dict | None, grupo: str, cfg: dict) -> Avali
     ref_min = float(ref.get("minPrice") or 0)
     ref_max = float(ref.get("maxPrice") or 0)
     q_min = preco / ref_min if ref_min > 0 else None
+    desconto = desconto_real(oferta, detalhes)
+    dmin = desconto_minimo(cfg)
 
     # ---- preço por dose (creatina e whey)
     if tipo in ("creatina", "whey"):
         teto = float(cfg["preco_max_por_dose"][tipo])
         r = av.preco_dose / teto
         menor_de_sempre = q_min is not None and q_min <= 1.03
-        if r > 1.0 and not (menor_de_sempre and r <= 1.25):
+        if r > 1.0 and not ((menor_de_sempre or desconto >= dmin) and r <= 1.25):
             return _rejeita(av, f"dose cara: R$ {av.preco_dose:.2f}")
         if r <= 0.6:
             av.nota += 40
@@ -184,20 +207,23 @@ def avaliar(oferta: dict, detalhes: dict | None, grupo: str, cfg: dict) -> Avali
             av.nota += 12
         elif q_min <= 1.25:
             av.nota += 6
-        elif q_min > cfg["maximo_acima_do_menor_preco"] and tipo not in ("creatina", "whey"):
-            return _rejeita(av, f"caro perto do histórico (menor já visto R$ {ref_min:.2f})")
+        if tipo not in ("creatina", "whey"):
+            if q_min > cfg["maximo_acima_do_menor_preco"]:
+                return _rejeita(av, f"caro perto do histórico (menor já visto R$ {ref_min:.2f})")
+            if desconto < dmin and q_min > 1.15:
+                return _rejeita(av, f"desconto de só {desconto:.0f}% (menor já visto R$ {ref_min:.2f})")
         if ref_max > preco:
             av.nota += min(20.0, (1 - preco / ref_max) * 50)
         av.motivos.append(f"histórico {ref_min:.2f}–{ref_max:.2f}")
     elif tipo not in ("creatina", "whey"):
-        desconto = float(oferta.get("offerDiscontPercentage") or 0)
-        if desconto < cfg["desconto_minimo_sem_historico"]:
+        if desconto < dmin:
             return _rejeita(av, f"sem histórico e desconto de só {desconto:.0f}%")
-        av.nota += min(25.0, desconto * 0.5)
+    if tipo not in ("creatina", "whey"):
+        av.nota += min(20.0, desconto * 0.4)
 
     # ---- vendedor
     vendedor = (detalhes or {}).get("storeMarketplace") or {}
-    if vendedor and cfg["exigir_vendedor_verificado"] and not vendedor.get("isMarketplaceVerified"):
+    if vendedor and exige_verificado(cfg, grupo) and not vendedor.get("isMarketplaceVerified"):
         return _rejeita(av, "vendedor de marketplace não verificado")
 
     # ---- aprovação da galera
@@ -205,7 +231,7 @@ def avaliar(oferta: dict, detalhes: dict | None, grupo: str, cfg: dict) -> Avali
     if status == "TOP_OFFER":
         av.nota += 8
     elif status == "RECENTS":
-        av.nota -= 3
+        av.nota -= 1
     av.nota += min(10, int(oferta.get("offerLikes") or 0))
     notas = oferta.get("ratings") or {}
     av.nota += min(6, 2 * (int(notas.get("great") or 0) + int(notas.get("amazing") or 0)))

@@ -3,7 +3,7 @@
 1. Responde /start e /id no Telegram (pra você descobrir os IDs).
 2. Confere se algum post esgotou e avisa ("cupom esgotado").
 3. No horário de postar: caça ofertas e cupons, filtra, escolhe as melhores
-   respeitando o mix (70% suplementos / 30% fitness) e posta.
+   respeitando o mix (50% suplementos / 30% tênis e roupa / 20% smartwatch e academia) e posta.
 """
 from __future__ import annotations
 
@@ -11,6 +11,7 @@ import json
 import os
 import re
 import sys
+import time
 from datetime import datetime, timedelta
 from pathlib import Path
 from zoneinfo import ZoneInfo
@@ -246,15 +247,34 @@ def cacar_ofertas(pb: Promobit, estado: dict, cfg: dict, agora: datetime, detalh
     return aprovados
 
 
+def matt_ml(pb: Promobit, estado: dict, cfg: dict) -> dict | None:
+    """matt_tool/matt_word do afiliado do ML: da config, da memória ou descobrindo pelo link genérico."""
+    fixo = cfg.get("afiliado_ml") or {}
+    if str(fixo.get("matt_tool") or "").strip() and str(fixo.get("matt_word") or "").strip():
+        return {"matt_tool": str(fixo["matt_tool"]).strip(), "matt_word": str(fixo["matt_word"]).strip()}
+    if estado.get("ml_matt"):
+        return estado["ml_matt"]
+    link = (cfg.get("link_padrao") or {}).get("mercado-livre")
+    achou = afiliados.descobrir_matt_ml(link, pb.s)
+    if achou:
+        estado["ml_matt"] = achou
+        print(f"  🔗 afiliado ML descoberto: matt_word={achou['matt_word']} matt_tool={achou['matt_tool']}")
+    else:
+        print("  ! não achei o matt_tool/matt_word no link do ML; as do ML continuam manuais")
+    return achou
+
+
 def postar_oferta(item, pb: Promobit, tg: Telegram, estado: dict, cfg: dict, segredos: dict,
                   agora: datetime, admin, grupo_tg) -> None:
     av, o, det = item
     loja = o["storeParam"]
     loja_nome = cfg["lojas"][loja]
     url_saida = pb.link_da_loja(o["offerId"], o.get("storeDomain", ""))
-    if url_saida and any(x in url_saida for x in ("amzn.to", "a.co/")):
+    if url_saida and any(x in url_saida for x in afiliados.ENCURTADORES):
         url_saida = pb.link_curto_resolvido(url_saida)
-    link = afiliados.gerar(loja, url_saida, o["offerTitle"], segredos)
+    matt = matt_ml(pb, estado, cfg) if loja == "mercado-livre" else None
+    link = afiliados.gerar(loja, url_saida, o["offerTitle"], segredos, matt)
+    print(f"  link: {link.url or ('MANUAL ← ' + str(url_saida))[:160]}")
 
     vendedor = ((det or {}).get("storeMarketplace") or {}).get("storeMarketplaceName")
     cupom = o.get("offerCoupon") or cupom_afiliado(o, cfg)
@@ -485,7 +505,9 @@ def main() -> int:
         vagas = min(cfg["posts_por_rodada"], cfg["posts_por_dia"] - dia["total"])
         ultimo = posts.ler_data(estado.get("ultimo_post"))
         espera = timedelta(minutes=cfg.get("intervalo_entre_posts_min", 0))
-        if vagas > 0 and ultimo and agora - ultimo < espera:
+        if teste:
+            vagas = max(vagas, cfg["posts_por_rodada"])
+        elif vagas > 0 and ultimo and agora - ultimo < espera:
             print(f"Último post às {ultimo:%H:%M}; espero dar {espera.seconds // 60} min pro próximo.")
             vagas = 0
         print("Caçando ofertas…")
@@ -493,8 +515,12 @@ def main() -> int:
         if vagas > 0:
             escolhidos = escolher(aprovados, dia, cfg, vagas)
             print(f"{len(aprovados)} aprovadas, {len(escolhidos)} escolhidas")
-            for item in escolhidos:
-                postar_oferta(item, pb, tg, estado, cfg, segredos, agora, admin, grupo_tg)
+            pausa = float(cfg.get("pausa_entre_posts_da_rodada_min", 0)) * 60
+            for i, item in enumerate(escolhidos):
+                if i and pausa and not teste:
+                    print(f"  ⏳ pausa de {pausa / 60:.0f} min antes da próxima")
+                    time.sleep(pausa)
+                postar_oferta(item, pb, tg, estado, cfg, segredos, datetime.now(TZ), admin, grupo_tg)
         else:
             print("Limite de posts do dia atingido.")
         print("Caçando cupons…")

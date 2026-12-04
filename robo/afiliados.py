@@ -2,8 +2,10 @@
 
 - Amazon: automático (tag de associado no link limpo do produto).
 - Shopee: automático se a API de afiliados estiver liberada (APP ID + SECRET).
-- Mercado Livre: o ML não tem API de link de afiliado, então o robô te manda
-  o botão pra abrir o produto e você gera o link no app (Compartilhar).
+- Mercado Livre: automático. O ML não tem API de link de afiliado, mas o link
+  dele carrega o teu matt_tool e matt_word; o robô descobre os dois abrindo o
+  teu link genérico (config.yaml › link_padrao) e cola no link de cada produto.
+  Se não conseguir, volta pro jeito manual (botão pra você gerar no app).
 """
 from __future__ import annotations
 
@@ -12,7 +14,7 @@ import json
 import re
 import time
 from dataclasses import dataclass
-from urllib.parse import quote_plus
+from urllib.parse import parse_qsl, quote_plus, urlencode, urljoin, urlsplit, urlunsplit
 
 import requests
 
@@ -64,16 +66,85 @@ def link_shopee(url: str, app_id: str | None, secret: str | None) -> Link:
     return Link(None, url, manual=True)
 
 
-def link_mercado_livre(url_oferta: str | None, titulo: str) -> Link:
+# Parâmetros do link do ML que dizem QUAL anúncio/variação abrir (o resto é rastreio e sai).
+_ML_MANTER = ("pdp_filters", "item_id", "variation", "attributes", "quantity")
+_ML_PRODUTO = re.compile(r"MLB-?\d{6,}", re.I)
+ENCURTADORES = ("amzn.to", "a.co/", "meli.la", "mercadolivre.com/sec/", "mercadolibre.com/sec/")
+
+
+def matt_da_url(url: str | None) -> dict | None:
+    """Pega matt_tool e matt_word de uma URL do ML (na query ou depois do #)."""
+    if not url:
+        return None
+    partes = urlsplit(url)
+    achados = dict(parse_qsl(partes.query)) | dict(parse_qsl(partes.fragment))
+    tool, word = (achados.get("matt_tool") or "").strip(), (achados.get("matt_word") or "").strip()
+    if tool and word:
+        return {"matt_tool": tool, "matt_word": word}
+    return None
+
+
+def descobrir_matt_ml(link_padrao: str | None, sessao=None, saltos: int = 6) -> dict | None:
+    """Abre o teu link de afiliado do ML (meli.la/...) e segue os redirecionamentos até achar o matt."""
+    if not link_padrao:
+        return None
+    sessao = sessao or requests.Session()
+    url = link_padrao
+    for _ in range(saltos):
+        achou = matt_da_url(url)
+        if achou:
+            return achou
+        try:
+            r = sessao.get(url, allow_redirects=False, timeout=20)
+        except requests.RequestException as e:
+            print(f"  ! não consegui abrir o link do ML: {e}")
+            return None
+        destino = r.headers.get("Location")
+        if not destino:
+            # alguns encurtadores redirecionam pelo HTML
+            m = re.search(r"matt_tool=(\w+)[^\"'<>\s]*?matt_word=([\w.-]+)|matt_word=([\w.-]+)[^\"'<>\s]*?matt_tool=(\w+)",
+                          r.text or "")
+            if m:
+                tool = m.group(1) or m.group(4)
+                word = m.group(2) or m.group(3)
+                return {"matt_tool": tool, "matt_word": word}
+            return None
+        url = urljoin(url, destino)
+    return matt_da_url(url)
+
+
+def eh_produto_ml(url: str | None) -> bool:
+    if not url:
+        return False
+    partes = urlsplit(url)
+    host = partes.netloc.lower()
+    if not ("mercadolivre" in host or "mercadolibre" in host):
+        return False
+    if "/social/" in partes.path or "/sec/" in partes.path:
+        return False
+    return bool(_ML_PRODUTO.search(partes.path) or _ML_PRODUTO.search(partes.query))
+
+
+def montar_link_ml(url: str, matt: dict) -> str:
+    """Link limpo do produto (sem o rastreio de quem postou) com o nosso matt_tool/matt_word."""
+    partes = urlsplit(url)
+    manter = [(k, v) for k, v in parse_qsl(partes.query) if k in _ML_MANTER]
+    manter += [("matt_tool", matt["matt_tool"]), ("matt_word", matt["matt_word"])]
+    return urlunsplit((partes.scheme or "https", partes.netloc, partes.path, urlencode(manter), ""))
+
+
+def link_mercado_livre(url_oferta: str | None, titulo: str, matt: dict | None = None) -> Link:
+    if matt and eh_produto_ml(url_oferta):
+        return Link(montar_link_ml(url_oferta, matt))
     busca = "https://lista.mercadolivre.com.br/" + quote_plus(titulo[:60]).replace("+", "-")
     return Link(None, url_oferta or busca, manual=True)
 
 
-def gerar(loja: str, url_saida: str | None, titulo: str, segredos: dict) -> Link:
+def gerar(loja: str, url_saida: str | None, titulo: str, segredos: dict, matt_ml: dict | None = None) -> Link:
     if loja == "amazon":
         return link_amazon(url_saida or "", segredos.get("AMAZON_TAG"))
     if loja == "shopee":
         return link_shopee(url_saida or "", segredos.get("SHOPEE_APP_ID"), segredos.get("SHOPEE_SECRET"))
     if loja == "mercado-livre":
-        return link_mercado_livre(url_saida, titulo)
+        return link_mercado_livre(url_saida, titulo, matt_ml)
     return Link(None, url_saida, manual=True)

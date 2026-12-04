@@ -18,27 +18,36 @@ link_padrao:
   mercado-livre: "https://meli.la/2sjdQAq"
   shopee: ""
 
-# Divisão dos posts do dia (em %). Foco em suplemento.
-#   fitness = roupa de treino e tênis | academia = acessórios e equipamentos
+# Link de afiliado automático do Mercado Livre: o robô cola o teu matt_tool e matt_word
+# no link de cada produto. Vazio = ele descobre sozinho abrindo o link_padrao do ML.
+afiliado_ml:
+  matt_tool: ""
+  matt_word: ""
+
+# Divisão dos posts do dia (em %). Metade suplemento, metade o resto.
+#   fitness = tênis e roupa de treino | academia = smartwatch, acessórios e equipamentos
 mix:
-  suplementos: 70
-  fitness: 20
-  academia: 10
+  suplementos: 50
+  fitness: 30
+  academia: 20
 
 # Quantas ofertas de cada grupo o robô abre pra conferir a fundo em cada rodada.
 abrir_por_grupo:
-  suplementos: 20
-  fitness: 12
-  academia: 10
+  suplementos: 25
+  fitness: 25
+  academia: 20
 
 # No máximo essa % dos posts do dia pode ser da Shopee (resto: ML e Amazon).
 shopee_max_pct: 30
 
 # Quantidade de posts.
-posts_por_rodada: 1
-posts_por_dia: 18
-# Espera pelo menos isso entre uma oferta e outra, pra espalhar no dia e não virar rajada.
-intervalo_entre_posts_min: 30
+# O GitHub roda o robô mais ou menos de hora em hora, então ele solta até 2 por rodada,
+# com uma pausa entre as duas pra não virar rajada.
+posts_por_rodada: 2
+posts_por_dia: 30
+pausa_entre_posts_da_rodada_min: 20
+# Espera pelo menos isso entre uma oferta e outra, pra espalhar no dia.
+intervalo_entre_posts_min: 20
 
 # Horário em que o robô posta (horário de Brasília). Fora disso ele só confere esgotados.
 horario:
@@ -46,7 +55,7 @@ horario:
   fim: 23
 
 # Só considera ofertas postadas nas últimas X horas.
-ofertas_ate_horas: 36
+ofertas_ate_horas: 48
 
 # Não repete o mesmo produto antes de X dias (a não ser que fique 5% mais barato).
 repetir_produto_depois_de_dias: 2
@@ -57,7 +66,8 @@ acompanhar_esgotado_horas: 72
 # ---------------------------------------------------------------------
 #  O QUE É OFERTA BOA
 #  Régua de "preço bom", não só de "promoção absurda": a ideia é vender.
-#  As melhores continuam saindo primeiro (ordem pela nota).
+#  Passa o que tiver pelo menos `desconto_minimo`% de desconto (ou estiver perto do
+#  menor preço já visto). As melhores continuam saindo primeiro (ordem pela nota).
 # ---------------------------------------------------------------------
 
 # Tamanho da dose pra calcular o preço por dose.
@@ -68,24 +78,29 @@ dose_gramas:
 # Preço máximo por dose pra valer a pena (R$).
 # Creatina R$ 0,40/dose = R$ 133 o quilo. Whey R$ 5,00/dose = R$ 150 o pote de 900g.
 # Dentro desse teto, creatina e whey passam mesmo que já tenham sido mais baratos um dia.
+# Até 25% acima do teto, passam se tiverem o desconto mínimo.
 preco_max_por_dose:
   creatina: 0.40
   whey: 5.00
 
 creatina_aceita_capsulas: false
 
-# Se a oferta estiver mais de X vezes acima do menor preço já registrado, descarta (1.40 = 40% acima).
-# Não vale pra creatina e whey, que usam o preço por dose.
-maximo_acima_do_menor_preco: 1.40
+# Desconto mínimo pra virar post (em %). Vale com ou sem histórico de preço.
+desconto_minimo: 5
 
-# Quando não tem histórico de preço, só passa com desconto de pelo menos X%.
-desconto_minimo_sem_historico: 20
+# Se a oferta estiver mais de X vezes acima do menor preço já registrado, descarta (1.60 = 60% acima).
+# É só pra barrar preço maquiado. Não vale pra creatina e whey, que usam o preço por dose.
+maximo_acima_do_menor_preco: 1.60
 
-# Em marketplace, só vendedor verificado.
-exigir_vendedor_verificado: true
+# Em marketplace, só vendedor verificado (true) ou aceita qualquer um (false), por grupo.
+# Suplemento fica exigente por causa de falsificação.
+exigir_vendedor_verificado:
+  suplementos: true
+  fitness: false
+  academia: false
 
-# Nota mínima pra virar post (0 a ~120). Subir = mais exigente.
-nota_minima: 12
+# Nota mínima pra virar post (0 a ~120). 0 = passa tudo que bateu a régua de desconto.
+nota_minima: 0
 
 # Onde procurar (subcategorias do Promobit).
 categorias:
@@ -95,14 +110,21 @@ categorias:
     - suplementos
     - pre-treino
     - bcaa
+    - suplementos-e-fitness
   fitness:
     - calcados-masculinos
     - calcados
     - roupa-masculina
     - roupas-mulheres
+    - moda-e-calcados-masculinos
+    - moda-e-calcados-femininos
+    - esporte-e-lazer
   academia:
-    - aparelhos-acessorios-exercicio
     - smartwatch-smartband
+    - relogio
+    - relogios-e-joias
+    - aparelhos-acessorios-exercicio
+    - suplementos-e-fitness
     - monitores-cardiacos
 
 fitness:
@@ -118,8 +140,16 @@ fitness:
     - camiseta esportiva
     - camiseta de treino
     - bermuda esportiva
+    - bermuda de treino
     - short esportivo
     - shorts de corrida
+    - shorts de treino
+    - conjunto fitness
+    - macaquinho
+    - corta vento
+    - jaqueta esportiva
+    - meia esportiva
+    - meia de corrida
     - corrida
     - academia
     - treino
@@ -164,6 +194,15 @@ academia:
     - smartwatch
     - smartband
     - relogio inteligente
+    - relogio esportivo
+    - relogio gps
+    - forerunner
+    - amazfit
+    - galaxy watch
+    - apple watch
+    - garmin
+    - mi band
+    - xiaomi band
     - monitor cardiaco
     - cinta cardiaca
 
@@ -223,6 +262,15 @@ marcas_confiaveis:
     - Live!
     - Umbro
     - Kappa
+    - Saucony
+    - Brooks
+    - Topper
+    - Penalty
+    - Diadora
+    - Everlast
+    - Speedo
+    - Selene
+    - Rainha
 
 ignorar_palavras:
   todos:

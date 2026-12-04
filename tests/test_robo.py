@@ -62,8 +62,26 @@ def test_barrinha_de_whey_reprovada():
 
 
 def test_caro_perto_do_historico_reprovado():
-    av = analise.avaliar(oferta("Pré-Treino Growth 300g", 120), det(80, 130), "suplementos", CFG)
+    av = analise.avaliar(oferta("Pré-Treino Growth 300g", 125), det(70, 130), "suplementos", CFG)
     assert not av.aprovada and "histórico" in av.rejeitada
+
+
+def test_regua_de_5_por_cento():
+    # 3% abaixo do maior preço e longe do menor: não passa
+    fraco = analise.avaliar(oferta("Tênis Asics Gel-Excite 10", 388), det(300, 400), "fitness", CFG)
+    assert not fraco.aprovada and "desconto" in fraco.rejeitada
+    # 6% de desconto: passa
+    ok = analise.avaliar(oferta("Tênis Asics Gel-Excite 10", 376), det(300, 400), "fitness", CFG)
+    assert ok.aprovada, ok.rejeitada
+    # desconto anunciado de 5% sem histórico: passa
+    sem = analise.avaliar(oferta("Smartwatch Amazfit Bip 6", 474, desc=5), {}, "academia", CFG)
+    assert sem.aprovada, sem.rejeitada
+
+
+def test_vendedor_nao_verificado_so_barra_suplemento():
+    relogio = analise.avaliar(oferta("Smartband Xiaomi Band 9 Active", 158, desc=20),
+                              det(150, 250, verificado=False), "academia", CFG)
+    assert relogio.aprovada, relogio.rejeitada
 
 
 def test_vendedor_nao_verificado_reprovado():
@@ -94,7 +112,7 @@ def test_whey_em_preco_bom_passa():
 
 
 def test_fitness_sem_historico_precisa_de_desconto():
-    fraco = analise.avaliar(oferta("Legging Live! Fit", 99, desc=10), {}, "fitness", CFG)
+    fraco = analise.avaliar(oferta("Legging Live! Fit", 99, desc=3), {}, "fitness", CFG)
     assert not fraco.aprovada
     medio = analise.avaliar(oferta("Tenis Nike Run Defy Feminino", 263.15, desc=25), {}, "fitness", CFG)
     assert medio.aprovada, medio.rejeitada
@@ -113,7 +131,7 @@ def _av(grupo, nota):
     return Avaliacao(grupo=grupo, tipo="x", nota=nota)
 
 
-def test_mix_70_30_e_limite_shopee():
+def test_mix_50_30_20_e_limite_shopee():
     aprovados = []
     for i in range(10):
         aprovados.append((_av("suplementos", 90 - i), oferta(f"sup {i}", 10, oid=i), {}))
@@ -122,11 +140,11 @@ def test_mix_70_30_e_limite_shopee():
     dia = {"total": 0, "suplementos": 0, "fitness": 0, "academia": 0, "shopee": 0, "cupons": 0}
     esc = escolher(aprovados, dia, CFG, 10)
     grupos = [e[0].grupo for e in esc]
-    assert (grupos.count("suplementos"), grupos.count("fitness"), grupos.count("academia")) == (7, 2, 1)
-    # sem nada de academia, o suplemento ocupa a vaga
+    assert (grupos.count("suplementos"), grupos.count("fitness"), grupos.count("academia")) == (5, 3, 2)
+    # sem nada de academia, os outros ocupam a vaga
     sem_acad = [a for a in aprovados if a[0].grupo != "academia"]
     grupos = [e[0].grupo for e in escolher(sem_acad, dict(dia), CFG, 10)]
-    assert grupos.count("suplementos") >= 7
+    assert len(grupos) == 10 and grupos.count("suplementos") >= 5
 
     so_shopee = [(_av("suplementos", 90 - i), oferta(f"s {i}", 10, loja="shopee", oid=i), {}) for i in range(10)]
     esc = escolher(so_shopee, dict(dia), CFG, 10)
@@ -290,3 +308,21 @@ def test_cupom_ml_automatico_por_grupo():
     t = posts.montar_oferta({"titulo": "Creatina 1kg Dux", "preco": 80, "cupom": "POUPAAGORA25", "cupom_teste": True,
                              "loja": "Mercado Livre", "link": None})
     assert "Testa o cupom *POUPAAGORA25* no carrinho" in t["whatsapp"]
+
+
+def test_link_ml_automatico():
+    matt = afiliados.matt_da_url(
+        "https://www.mercadolivre.com.br/social/ratodepromo?matt_word=ratodepromo&matt_tool=12345678&forceInApp=true&ref=abc")
+    assert matt == {"matt_tool": "12345678", "matt_word": "ratodepromo"}
+    url = ("https://www.mercadolivre.com.br/creatina-dark-lab-1kg/p/MLB19615440"
+           "?pdp_filters=item_id%3AMLB3456789012&matt_tool=999&matt_word=promobit&tracking_id=xyz#polycard_client=x")
+    link = afiliados.gerar("mercado-livre", url, "Creatina Dark Lab", {}, matt)
+    assert not link.manual
+    assert link.url == ("https://www.mercadolivre.com.br/creatina-dark-lab-1kg/p/MLB19615440"
+                        "?pdp_filters=item_id%3AMLB3456789012&matt_tool=12345678&matt_word=ratodepromo")
+    anuncio = afiliados.gerar("mercado-livre", "https://produto.mercadolivre.com.br/MLB-4212345678-tenis-nike-_JM",
+                              "Tenis", {}, matt)
+    assert anuncio.url.endswith("MLB-4212345678-tenis-nike-_JM?matt_tool=12345678&matt_word=ratodepromo")
+    # sem matt ou sem link de produto: continua manual
+    assert afiliados.gerar("mercado-livre", url, "x", {}, None).manual
+    assert afiliados.gerar("mercado-livre", "https://www.mercadolivre.com.br/social/promobit?x=1", "x", {}, matt).manual

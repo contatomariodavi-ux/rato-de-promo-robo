@@ -22,9 +22,11 @@ concurrency:
 jobs:
   rodar:
     runs-on: ubuntu-latest
-    timeout-minutes: 15
+    timeout-minutes: 45
     steps:
       - uses: actions/checkout@v4
+        with:
+          ref: main  # sempre a memória mais nova, mesmo se a rodada ficou na fila
 
       - uses: actions/setup-python@v5
         with:

@@ -1,11 +1,11 @@
 # 🐀 Robô do Rato de Promo
 
-Roda sozinho no GitHub, de hora em hora, das 7h às 23h. A cada rodada ele:
+Roda sozinho no GitHub, mais ou menos de hora em hora, e posta das 7h às 23h (até 2 ofertas por rodada, umas 30 por dia). A cada rodada ele:
 
-1. Caça as ofertas novas de creatina, whey, outros suplementos, tênis e roupa fitness que a galera postou e votou no Promobit, só de Amazon, Mercado Livre e Shopee.
-2. Descarta o que não presta: marca fora da lista, vendedor não verificado, preço caro perto do histórico, desconto inflado, barrinha/bebida, creatina e whey com preço por dose acima do teto.
-3. Escolhe as melhores respeitando 70% suplementos / 30% fitness e no máximo 30% de Shopee.
-4. Posta no grupo do Telegram (quando o link de afiliado é automático) e te manda no privado o post pronto com o botão **📲 Mandar no WhatsApp**.
+1. Caça as ofertas novas de creatina, whey, outros suplementos, tênis, roupa de treino, smartwatch e acessórios de academia que a galera postou e votou no Promobit, só de Amazon, Mercado Livre e Shopee.
+2. Passa tudo que estiver em preço bom: pelo menos 5% de desconto (ou perto do menor preço já visto). Descarta marca fora da lista, suplemento de vendedor não verificado, preço maquiado (muito acima do histórico), barrinha/bebida, creatina e whey com preço por dose acima do teto.
+3. Escolhe as melhores respeitando 50% suplementos / 30% tênis e roupa / 20% smartwatch e academia, e no máximo 30% de Shopee.
+4. Posta no grupo do Telegram e te manda no privado o post pronto com o botão **📲 Mandar no WhatsApp**.
 5. Caça cupom de esporte, saúde, suplemento e moda, posta enquanto vale e, quando esgota, marca o post como **❌ ESGOTADO** e te manda o aviso "cupom esgotado" pronto pro WhatsApp.
 
 ## Link de afiliado em cada loja
@@ -14,7 +14,7 @@ Roda sozinho no GitHub, de hora em hora, das 7h às 23h. A cada rodada ele:
 |---|---|
 | Amazon | Automático, com a tua tag (`AMAZON_TAG`). |
 | Shopee | Automático depois que a Shopee liberar a API de afiliado (`SHOPEE_APP_ID` e `SHOPEE_SECRET`). Até lá, manual. |
-| Mercado Livre | Manual: o ML não tem API de link de afiliado. O robô te manda o botão **Abrir no Mercado Livre**; no app você toca em Compartilhar, copia teu link e troca o `COLE_SEU_LINK_AQUI` no post. |
+| Mercado Livre | Automático: o robô abre o teu link genérico (`link_padrao` no config.yaml), pega o teu `matt_tool` e `matt_word` e cola no link de cada produto. Se um dia não conseguir, volta pro manual (botão pra você gerar o link no app). Dá pra fixar os dois em `afiliado_ml` no config.yaml. |
 
 ## Passo a passo (tudo pelo celular)
 

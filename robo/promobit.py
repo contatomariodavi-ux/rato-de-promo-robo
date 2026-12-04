@@ -70,11 +70,15 @@ class Promobit:
 
     # ------------------------------------------------------------ ofertas
     def ofertas(self, subcategoria: str) -> list[dict]:
+        """Ofertas de uma subcategoria (/promocoes/x/s/) ou, se não for, de uma categoria (/promocoes/x/)."""
         _, pp = self._page_props(f"{BASE}/promocoes/{subcategoria}/s/")
-        if not pp or "subcategory" not in pp:
-            print(f"  ! subcategoria '{subcategoria}' não encontrada no Promobit")
-            return []
-        return self._achar_lista(pp.get("serverOffers"), "offerPrice")
+        if pp and "subcategory" in pp:
+            return self._achar_lista(pp.get("serverOffers"), "offerPrice")
+        _, pp = self._page_props(f"{BASE}/promocoes/{subcategoria}/")
+        lista = self._achar_lista((pp or {}).get("serverOffers") or pp, "offerPrice") if pp else []
+        if not lista:
+            print(f"  ! '{subcategoria}' não encontrada no Promobit")
+        return lista
 
     def detalhes(self, slug: str) -> tuple[int, dict | None]:
         """Página da oferta. Retorna (status_http, serverOffer)."""
@@ -95,14 +99,25 @@ class Promobit:
                 return u
         return links[0] if links else None
 
-    def link_curto_resolvido(self, url: str) -> str:
-        """Segue um redirecionamento (amzn.to, meli.la...) sem abrir a página final."""
-        try:
-            time.sleep(self.pausa)
-            r = self.s.head(url, allow_redirects=False, timeout=self.timeout)
-            return r.headers.get("Location") or url
-        except requests.RequestException:
-            return url
+    def link_curto_resolvido(self, url: str, saltos: int = 5) -> str:
+        """Segue os redirecionamentos (amzn.to, meli.la...) sem abrir a página final."""
+        from urllib.parse import urljoin
+        for _ in range(saltos):
+            try:
+                time.sleep(self.pausa)
+                r = self.s.head(url, allow_redirects=False, timeout=self.timeout)
+                if r.status_code in (403, 405) or (r.status_code < 300 and "meli.la" in url):
+                    r = self.s.get(url, allow_redirects=False, timeout=self.timeout)
+            except requests.RequestException:
+                return url
+            destino = r.headers.get("Location")
+            if not destino or r.status_code not in (301, 302, 303, 307, 308):
+                return url
+            url = urljoin(url, destino)
+            host = url.split("/")[2] if url.count("/") >= 2 else ""
+            if not any(e in url for e in ("amzn.to", "a.co/", "meli.la", "/sec/")) and "promobit" not in host:
+                return url
+        return url
 
     # ------------------------------------------------------------ cupons
     def cupons(self, loja_param: str) -> list[dict]:
