@@ -55,6 +55,7 @@ def limpar(estado: dict, agora: datetime, cfg: dict) -> None:
         return d is None or agora - d > timedelta(days=dias)
 
     estado["postados"] = {k: v for k, v in estado["postados"].items() if not velho(v["quando"], 15)}
+    estado["descartados"] = {k: v for k, v in (estado.get("descartados") or {}).items() if not velho(v, 3)}
     estado["cupons"] = {k: v for k, v in estado["cupons"].items() if not velho(v["quando"], 30)}
     dias_prod = cfg["repetir_produto_depois_de_dias"] * 2
     estado["produtos"] = {k: v for k, v in estado["produtos"].items() if not velho(v["quando"], dias_prod)}
@@ -205,7 +206,7 @@ def cacar_ofertas(pb: Promobit, estado: dict, cfg: dict, agora: datetime, detalh
                     continue
                 if grupo == "suplementos" and agora - pub <= timedelta(hours=48):
                     registrar_termometro(estado, o, cfg, agora)
-                if oid in estado["postados"] or oid in candidatos:
+                if oid in estado["postados"] or oid in candidatos or oid in (estado.get("descartados") or {}):
                     continue
                 if agora - pub > timedelta(hours=cfg["ofertas_ate_horas"]):
                     continue
@@ -264,17 +265,36 @@ def matt_ml(pb: Promobit, estado: dict, cfg: dict) -> dict | None:
     return achou
 
 
-def postar_oferta(item, pb: Promobit, tg: Telegram, estado: dict, cfg: dict, segredos: dict,
-                  agora: datetime, admin, grupo_tg) -> None:
+def preparar_oferta(item, pb: Promobit, estado: dict, cfg: dict, segredos: dict, agora: datetime):
+    """Gera o link de afiliado e confere o preço. None = não vale postar (preço subiu)."""
     av, o, det = item
     loja = o["storeParam"]
-    loja_nome = cfg["lojas"][loja]
     url_saida = pb.link_da_loja(o["offerId"], o.get("storeDomain", ""))
     if url_saida and any(x in url_saida for x in afiliados.ENCURTADORES):
         url_saida = pb.link_curto_resolvido(url_saida)
+    if loja == "mercado-livre" and url_saida and "/social/" in url_saida:
+        r = pb._get(url_saida)
+        produto, preco_atual = afiliados.ler_pagina_social_ml(r.text if r is not None else "")
+        tolerancia = 1 + float(cfg.get("tolerancia_preco_ml_pct", 10)) / 100
+        if preco_atual and not o.get("offerCoupon") and preco_atual > float(o["offerPrice"]) * tolerancia:
+            print(f"  ✗ preço subiu no ML: R$ {preco_atual:.2f} (oferta era R$ {o['offerPrice']}), pulei: "
+                  f"{o['offerTitle'][:50]}")
+            estado.setdefault("descartados", {})[str(o["offerId"])] = agora.isoformat()
+            return None
+        if produto:
+            url_saida = produto
     matt = matt_ml(pb, estado, cfg) if loja == "mercado-livre" else None
     link = afiliados.gerar(loja, url_saida, o["offerTitle"], segredos, matt)
     print(f"  link: {link.url or ('MANUAL ← ' + str(url_saida))[:160]}")
+    return item, link
+
+
+def postar_oferta(preparada, pb: Promobit, tg: Telegram, estado: dict, cfg: dict, segredos: dict,
+                  agora: datetime, admin, grupo_tg) -> None:
+    item, link = preparada
+    av, o, det = item
+    loja = o["storeParam"]
+    loja_nome = cfg["lojas"][loja]
 
     vendedor = ((det or {}).get("storeMarketplace") or {}).get("storeMarketplaceName")
     cupom = o.get("offerCoupon") or cupom_afiliado(o, cfg)
@@ -513,14 +533,21 @@ def main() -> int:
         print("Caçando ofertas…")
         aprovados = cacar_ofertas(pb, estado, cfg, agora, detalhar=vagas > 0)
         if vagas > 0:
-            escolhidos = escolher(aprovados, dia, cfg, vagas)
-            print(f"{len(aprovados)} aprovadas, {len(escolhidos)} escolhidas")
+            fila = escolher(aprovados, dia, cfg, vagas + 6)  # as de reserva entram se alguma subir de preço
+            print(f"{len(aprovados)} aprovadas, {min(vagas, len(fila))} escolhidas (+{max(0, len(fila) - vagas)} de reserva)")
             pausa = float(cfg.get("pausa_entre_posts_da_rodada_min", 0)) * 60
-            for i, item in enumerate(escolhidos):
-                if i and pausa and not teste:
+            feitos = 0
+            for item in fila:
+                if feitos >= vagas:
+                    break
+                preparada = preparar_oferta(item, pb, estado, cfg, segredos, datetime.now(TZ))
+                if not preparada:
+                    continue
+                if feitos and pausa and not teste:
                     print(f"  ⏳ pausa de {pausa / 60:.0f} min antes da próxima")
                     time.sleep(pausa)
-                postar_oferta(item, pb, tg, estado, cfg, segredos, datetime.now(TZ), admin, grupo_tg)
+                postar_oferta(preparada, pb, tg, estado, cfg, segredos, datetime.now(TZ), admin, grupo_tg)
+                feitos += 1
         else:
             print("Limite de posts do dia atingido.")
         print("Caçando cupons…")

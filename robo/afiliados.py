@@ -14,7 +14,7 @@ import json
 import re
 import time
 from dataclasses import dataclass
-from urllib.parse import parse_qsl, quote_plus, urlencode, urljoin, urlsplit, urlunsplit
+from urllib.parse import parse_qsl, quote_plus, unquote, urlencode, urljoin, urlsplit, urlunsplit
 
 import requests
 
@@ -111,6 +111,30 @@ def descobrir_matt_ml(link_padrao: str | None, sessao=None, saltos: int = 6) -> 
             return None
         url = urljoin(url, destino)
     return matt_da_url(url)
+
+
+_DEEPLINK = re.compile(r"adj\.st/[^\"\s<>]*?[?&]url=([^\"&\s<>]+)")
+_PRECO_OG = re.compile(r'og:title" content="[^"]*?- R\$\s?([\d.]+(?:,\d{1,2})?)"')
+
+
+def ler_pagina_social_ml(html: str) -> tuple[str | None, float | None]:
+    """A página /social/... do ML (link de afiliado de quem postou a oferta) traz escondido o link
+    do produto e o preço atual. Devolve (link_do_produto, preco_atual)."""
+    t = (html or "").replace("\\u002F", "/").replace("\\u0026", "&").replace("&amp;", "&")
+    url = None
+    m = _DEEPLINK.search(t)
+    if m:
+        candidato = unquote(m.group(1))
+        if eh_produto_ml(candidato):
+            url = candidato
+    preco = None
+    p = _PRECO_OG.search(t)
+    if p:
+        try:
+            preco = float(p.group(1).replace(".", "").replace(",", "."))
+        except ValueError:
+            preco = None
+    return url, preco
 
 
 def eh_produto_ml(url: str | None) -> bool:

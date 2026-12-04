@@ -21,8 +21,11 @@ link_padrao:
 # Link de afiliado automático do Mercado Livre: o robô cola o teu matt_tool e matt_word
 # no link de cada produto. Vazio = ele descobre sozinho abrindo o link_padrao do ML.
 afiliado_ml:
-  matt_tool: ""
-  matt_word: ""
+  matt_tool: "33947032"
+  matt_word: "mariodavisaraiva"
+
+# Oferta do ML que já subiu mais que isso (em %) desde que foi postada é pulada (preço furado queima o grupo).
+tolerancia_preco_ml_pct: 10
 
 # Divisão dos posts do dia (em %). Metade suplemento, metade o resto.
 #   fitness = tênis e roupa de treino | academia = smartwatch, acessórios e equipamentos
