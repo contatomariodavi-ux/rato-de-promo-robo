@@ -1,19 +1,5 @@
 {
  "postados": {
-  "3290233": {
-   "titulo": "Creatina Soldiers Nutrition em pó Sem sabor 1kg",
-   "slug": "creatina-soldiers-nutrition-em-po-sem-sabor-1kg-3290233",
-   "loja": "mercado-livre",
-   "grupo": "suplementos",
-   "preco": 68.9,
-   "cupom": null,
-   "quando": "2026-12-03T10:14:51.776360-03:00",
-   "msg_grupo": null,
-   "foto": false,
-   "texto_tg": "🐀 <b>Saí do buraco só pra te mostrar essa!</b>\n\n<b>Creatina Soldiers Nutrition em pó Sem sabor 1kg</b>\nPor <b>R$ 68,90</b>\n💪 R$ 0,21 a dose\n📉 Dose baratinha, do jeito que rato gosta\n🏷️ Testa o cupom <b>QUEROCUPONS30</b> no carrinho, que pode baixar mais\n\n🛒 Mercado Livre\n👉 COLE_SEU_LINK_AQUI\n<i>Anúncio</i>",
-   "manual": true,
-   "checado": "2026-12-06T09:50:36.855428-03:00"
-  },
   "3290821": {
    "titulo": "Darkness Carnibol Proteína Beef Protein Bauniliha 900g - NO PIX",
    "slug": "darkness-carnibol-proteina-beef-protein-bauniliha-900g-no-pix-3290821",
@@ -3778,28 +3764,6 @@
   }
  },
  "cupons": {
-  "72115": {
-   "id": "72115",
-   "titulo": "Cupom Mercado Livre: 25% OFF em Casa, Saúde e mais",
-   "cupom": "POUPAAGORA25",
-   "loja_param": "mercado-livre",
-   "ate": "2026-12-17T23:59:59-0300",
-   "quando": "2026-11-18T07:56:00.828997-03:00",
-   "msg_grupo": 7,
-   "foto": false,
-   "texto_tg": "🐀 <b>Achei cupom no Mercado Livre!</b>\n\n<b>25% OFF</b> em Casa, Saúde e mais\n🏷️ Código: <b>POUPAAGORA25</b>\n⏰ Vale até 17/12 às 23h59\n\n👉 https://meli.la/2sjdQAq"
-  },
-  "72060": {
-   "id": "72060",
-   "titulo": "Cupom Mercado Livre: 25% OFF acima de R$ 1 (até R$ 500) em Casa, Esportes e mais",
-   "cupom": "MELHORESPROMOS25",
-   "loja_param": "mercado-livre",
-   "ate": "2026-12-16T23:59:59-0300",
-   "quando": "2026-11-18T08:54:10.952813-03:00",
-   "msg_grupo": 8,
-   "foto": false,
-   "texto_tg": "🐀 <b>Achei cupom no Mercado Livre!</b>\n\n<b>25% OFF</b> acima de R$ 1 (até R$ 500) em Casa, Esportes e mais\n🏷️ Código: <b>MELHORESPROMOS25</b>\n⏰ Vale até 16/12 às 23h59\n\n👉 https://meli.la/2sjdQAq"
-  },
   "72314": {
    "id": "72314",
    "titulo": "Cupom de desconto Amazon: 20% OFF em todo o site",
@@ -4065,17 +4029,20 @@
    "msg_grupo": 386,
    "foto": false,
    "texto_tg": "🐀 <b>Achei cupom no Mercado Livre!</b>\n\n<b>10% OFF</b> em Moda com cupom #nomedaloja\n🏷️ Código: <b>PROMOPRAMODA</b>\n\n👉 https://meli.la/2sjdQAq"
+  },
+  "73685": {
+   "id": "73685",
+   "titulo": "Cupom Mercado Livre: 30% OFF acima de R$ 1 (até R$ 500) em Casa, Esportes e mais",
+   "cupom": "BARATOAGORA",
+   "loja_param": "mercado-livre",
+   "ate": "2026-12-31T23:59:59-0300",
+   "quando": "2026-12-18T10:57:02.649278-03:00",
+   "msg_grupo": 449,
+   "foto": false,
+   "texto_tg": "🐀 <b>Achei cupom no Mercado Livre!</b>\n\n<b>30% OFF</b> acima de R$ 1 (até R$ 500) em Casa, Esportes e mais\n🏷️ Código: <b>BARATOAGORA</b>\n⏰ Vale até 31/12 às 23h59\n\n👉 https://meli.la/2sjdQAq"
   }
  },
  "produtos": {
-  "mercado-livre:tenis flyer runner mesh bdp puma": {
-   "preco": 159.99,
-   "quando": "2026-12-14T08:26:58.668504-03:00"
-  },
-  "mercado-livre:proteina adaptogen science tasty whey gourmet em po sem sabor 900g": {
-   "preco": 167.0,
-   "quando": "2026-12-14T10:18:25.263731-03:00"
-  },
   "mercado-livre:creatine turbo 500g refil black skull usa sem sabor": {
    "preco": 24.9,
    "quando": "2026-12-14T21:26:46.281137-03:00"
@@ -4083,14 +4050,6 @@
   "mercado-livre:panic pre treino 300g adaptogen limonada": {
    "preco": 52.0,
    "quando": "2026-12-14T18:09:41.112309-03:00"
-  },
-  "mercado-livre:creatina soldiers nutrition 1kg": {
-   "preco": 68.0,
-   "quando": "2026-12-14T08:06:55.144002-03:00"
-  },
-  "amazon:smartwatch gps relogio smartwatch feminino e masculino 185 polegadas h": {
-   "preco": 261.71,
-   "quando": "2026-12-14T09:58:21.020181-03:00"
   },
   "mercado-livre:suplemento en po black skull caveira preta proteinas de whey sabor bau": {
    "preco": 49.0,
@@ -4202,6 +4161,14 @@
    "total": 0,
    "shopee": 0,
    "cupons": 0,
+   "suplementos": 0,
+   "fitness": 0,
+   "academia": 0
+  },
+  "2026-12-18": {
+   "total": 0,
+   "shopee": 0,
+   "cupons": 1,
    "suplementos": 0,
    "fitness": 0,
    "academia": 0
