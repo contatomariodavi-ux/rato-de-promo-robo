@@ -1,33 +1,5 @@
 {
  "postados": {
-  "3288479": {
-   "titulo": "Kit 2 Creatina Monohidratada Soldiers Nutrition 600g",
-   "slug": "kit-2-creatina-monohidratada-soldiers-nutrition-600g-3288479",
-   "loja": "amazon",
-   "grupo": "suplementos",
-   "preco": 73.05,
-   "cupom": null,
-   "quando": "2026-12-02T19:42:59.830048-03:00",
-   "msg_grupo": 61,
-   "foto": true,
-   "texto_tg": "🐀 <b>Farejei essa e corri pra cá!</b>\n\n<b>Kit 2 Creatina Monohidratada Soldiers Nutrition 600g</b>\nPor <b>R$ 73,05</b>\n💪 R$ 0,18 a dose\n📉 Dose baratinha, do jeito que rato gosta\n\n🛒 Amazon\n👉 https://www.amazon.com.br/dp/B0GTRNTYDH?tag=ratodepromoof-20\n<i>Anúncio</i>",
-   "manual": false,
-   "checado": "2026-12-05T19:04:17.686937-03:00"
-  },
-  "3288391": {
-   "titulo": "Whey Protein Primal 1Kg - Importado - Soldiers Nutrition Sabor:Chocolate Belga",
-   "slug": "whey-protein-primal-1kg-importado-soldiers-nutrition-saborchocolate-belga-3288391",
-   "loja": "amazon",
-   "grupo": "suplementos",
-   "preco": 73.05,
-   "cupom": null,
-   "quando": "2026-12-02T21:40:04.963096-03:00",
-   "msg_grupo": 62,
-   "foto": true,
-   "texto_tg": "🐀 <b>Saí do buraco só pra te mostrar essa!</b>\n\n<b>Whey Protein Primal 1Kg - Importado - Soldiers Nutrition…</b>\nPor <b>R$ 73,05</b>\n💪 R$ 2,19 a dose\n📉 Dose baratinha, do jeito que rato gosta\n\n🛒 Amazon\n👉 https://www.amazon.com.br/dp/B0DFHCJ1D4?tag=ratodepromoof-20\n<i>Anúncio</i>",
-   "manual": false,
-   "checado": "2026-12-05T21:27:13.156321-03:00"
-  },
   "3290233": {
    "titulo": "Creatina Soldiers Nutrition em pó Sem sabor 1kg",
    "slug": "creatina-soldiers-nutrition-em-po-sem-sabor-1kg-3290233",
@@ -3806,39 +3778,6 @@
   }
  },
  "cupons": {
-  "72061": {
-   "id": "72061",
-   "titulo": "Cupom Mercado Livre: 30% OFF acima de R$ 1 (até R$ 500) em Esportes, Casa e mais",
-   "cupom": "MELIGARANTE30",
-   "loja_param": "mercado-livre",
-   "ate": "2026-12-16T23:59:59-0300",
-   "quando": "2026-11-17T20:04:28.770987-03:00",
-   "msg_grupo": null,
-   "foto": false,
-   "texto_tg": "🎟️ <b>CUPOM MERCADO LIVRE: 30% OFF</b>\n\nCupom Mercado Livre: 30% OFF acima de R$ 1 (até R$ 500) em Esportes, Casa e mais\n\nCódigo: <code>MELIGARANTE30</code>\n⏰ Válido até 16/12 às 23h59\n\n👉 COLE_SEU_LINK_AQUI"
-  },
-  "72062": {
-   "id": "72062",
-   "titulo": "Cupom Mercado Livre: 30% OFF acima de R$ 1 (até R$ 500) em Casa, Esportes e mais",
-   "cupom": "QUEROPROMO30",
-   "loja_param": "mercado-livre",
-   "ate": "2026-12-16T23:59:59-0300",
-   "quando": "2026-11-17T20:51:51.843407-03:00",
-   "msg_grupo": 4,
-   "foto": false,
-   "texto_tg": "🎟️ <b>CUPOM MERCADO LIVRE: 30% OFF</b>\n\nCupom Mercado Livre: 30% OFF acima de R$ 1 (até R$ 500) em Casa, Esportes e mais\n\nCódigo: <code>QUEROPROMO30</code>\n⏰ Válido até 16/12 às 23h59\n\n👉 https://meli.la/2sjdQAq"
-  },
-  "72116": {
-   "id": "72116",
-   "titulo": "25% OFF em Casa, Esportes e mais com cupom Mercado Livre",
-   "cupom": "MELIVIP25",
-   "loja_param": "mercado-livre",
-   "ate": "2026-12-17T23:59:59-0300",
-   "quando": "2026-11-17T22:03:09.364644-03:00",
-   "msg_grupo": 5,
-   "foto": false,
-   "texto_tg": "🐀 <b>Achei cupom no Mercado Livre!</b>\n\n<b>25% OFF</b> em Casa, Esportes e mais com cupom Mercado Livre\n🏷️ Código: <b>MELIVIP25</b>\n⏰ Vale até 17/12 às 23h59\n\n👉 https://meli.la/2sjdQAq"
-  },
   "72115": {
    "id": "72115",
    "titulo": "Cupom Mercado Livre: 25% OFF em Casa, Saúde e mais",
@@ -4144,18 +4083,6 @@
   "mercado-livre:panic pre treino 300g adaptogen limonada": {
    "preco": 52.0,
    "quando": "2026-12-14T18:09:41.112309-03:00"
-  },
-  "mercado-livre:creatina dux monohidratada 100 em po 300g sem sabor": {
-   "preco": 28.08,
-   "quando": "2026-12-13T19:39:38.047260-03:00"
-  },
-  "mercado-livre:relogio smartwatch aurafit g6 com gps a prova dagua 5atm preto sport p": {
-   "preco": 212.0,
-   "quando": "2026-12-13T19:59:41.007134-03:00"
-  },
-  "mercado-livre:tenis masculino park lifestyle easy puma puma blackpuma": {
-   "preco": 212.0,
-   "quando": "2026-12-13T20:39:35.799494-03:00"
   },
   "mercado-livre:creatina soldiers nutrition 1kg": {
    "preco": 68.0,
