@@ -1,49 +1,5 @@
 {
  "postados": {
-  "3291009": {
-   "titulo": "Creatina Monohidratada 1kg 100% Pura - Dark Lab",
-   "slug": "creatina-monohidratada-1kg-100-pura-dark-lab-3291009",
-   "loja": "mercado-livre",
-   "grupo": "suplementos",
-   "preco": 55.19,
-   "cupom": "MELISUPERCLUB",
-   "quando": "2026-12-04T07:32:10.428693-03:00",
-   "msg_grupo": null,
-   "foto": false,
-   "texto_tg": "🐀 <b>Essa aqui o Rato não deixa passar!</b>\n\n<b>Creatina Monohidratada 1kg 100% Pura - Dark Lab</b>\nPor <b>R$ 55,19</b>\n💪 R$ 0,17 a dose\n📉 Dose baratinha, do jeito que rato gosta\n🏷️ Usa o cupom <b>MELISUPERCLUB</b> no carrinho\n\n🛒 Mercado Livre\n👉 COLE_SEU_LINK_AQUI\n<i>Anúncio</i>",
-   "manual": true,
-   "checado": "2026-12-04T12:21:55.191515-03:00",
-   "esgotado": true
-  },
-  "3289616": {
-   "titulo": "Creatina Monohidratada 500g 100% Pura - Soldiers Nutrition",
-   "slug": "creatina-monohidratada-500g-100-pura-soldiers-nutrition-3289616",
-   "loja": "mercado-livre",
-   "grupo": "suplementos",
-   "preco": 44.9,
-   "cupom": null,
-   "quando": "2026-12-04T08:32:14.968674-03:00",
-   "msg_grupo": null,
-   "foto": false,
-   "texto_tg": "🐀 <b>Roí o preço dessa até o osso!</b>\n\n<b>Creatina Monohidratada 500g 100% Pura - Soldiers Nutrition</b>\nPor <b>R$ 44,90</b>\n💪 R$ 0,27 a dose\n🏷️ Testa o cupom <b>SOUVIP30</b> no carrinho, que pode baixar mais\n\n🛒 Mercado Livre\n👉 COLE_SEU_LINK_AQUI\n<i>Anúncio</i>",
-   "manual": true,
-   "checado": "2026-12-06T02:53:20.601886-03:00",
-   "esgotado": true
-  },
-  "3292730": {
-   "titulo": "Smartwatch Garmin Vivoactive 5",
-   "slug": "smartwatch-garmin-vivoactive-5-3292730",
-   "loja": "amazon",
-   "grupo": "academia",
-   "preco": 2051.0,
-   "cupom": null,
-   "quando": "2026-12-04T09:50:14.671668-03:00",
-   "msg_grupo": 70,
-   "foto": true,
-   "texto_tg": "🐀 <b>Essa aqui o Rato não deixa passar!</b>\n\n<b>Smartwatch Garmin Vivoactive 5</b>\nPor <b>R$ 2.051,00</b>\n📉 Quase no menor preço que eu já vi\n\n🛒 Amazon\n👉 https://www.amazon.com.br/dp/B0CG6NBJ61?tag=ratodepromoof-20\n<i>Anúncio</i>",
-   "manual": false,
-   "checado": "2026-12-07T09:41:02.008843-03:00"
-  },
   "3293469": {
    "titulo": "Whey Protein Concentrado 1kg Dark Lab Sabor Paçoca",
    "slug": "whey-protein-concentrado-1kg-dark-lab-sabor-pacoca-3293469",
@@ -4053,6 +4009,14 @@
    "total": 0,
    "shopee": 0,
    "cupons": 1,
+   "suplementos": 0,
+   "fitness": 0,
+   "academia": 0
+  },
+  "2026-12-19": {
+   "total": 0,
+   "shopee": 0,
+   "cupons": 0,
    "suplementos": 0,
    "fitness": 0,
    "academia": 0
