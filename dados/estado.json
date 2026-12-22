@@ -1,63 +1,5 @@
 {
  "postados": {
-  "3298984": {
-   "titulo": "Creatina Growth Supplements 500g",
-   "slug": "creatina-growth-supplements-500g-3298984",
-   "loja": "amazon",
-   "grupo": "suplementos",
-   "preco": 69.0,
-   "cupom": null,
-   "quando": "2026-12-06T20:40:47.176543-03:00",
-   "msg_grupo": 148,
-   "foto": true,
-   "texto_tg": "🐀 <b>Saí do buraco só pra te mostrar essa!</b>\n\n<b>Creatina Growth Supplements 500g</b>\nPor <b>R$ 69,00</b>\n💪 R$ 0,41 a dose\n\n🛒 Amazon\n👉 https://www.amazon.com.br/dp/B0HDFV9XDD?tag=ratodepromoof-20\n<i>Anúncio</i>",
-   "manual": false,
-   "checado": "2026-12-09T20:04:57.859587-03:00"
-  },
-  "3298957": {
-   "titulo": "Tenis Flexfocuslite Modern Bpd Puma",
-   "slug": "tenis-flexfocuslite-modern-bpd-puma-3298957",
-   "loja": "mercado-livre",
-   "grupo": "fitness",
-   "preco": 179.0,
-   "cupom": "MELIB5",
-   "quando": "2026-12-06T21:15:48.391188-03:00",
-   "msg_grupo": 149,
-   "foto": true,
-   "texto_tg": "🐀 <b>Saí do buraco só pra te mostrar essa!</b>\n\n<b>Tenis Flexfocuslite Modern Bpd Puma</b>\nPor <b>R$ 179,00</b>\n🏷️ Usa o cupom <b>MELIB5</b> no carrinho\n\n🛒 Mercado Livre\n👉 https://www.mercadolivre.com.br/tenis-flexfocuslite-modern-feminino-bpd-puma/up/MLBU3998265593?pdp_filters=item_id%3AMLB4709754487&amp;matt_tool=33947032&amp;matt_word=mariodavisaraiva\n<i>Anúncio</i>",
-   "manual": false,
-   "checado": "2026-12-07T11:04:47.888341-03:00",
-   "esgotado": true
-  },
-  "3298990": {
-   "titulo": "Whey Protein Vitafor Fort 3W 900g",
-   "slug": "whey-protein-vitafor-fort-3w-900g-3298990",
-   "loja": "mercado-livre",
-   "grupo": "suplementos",
-   "preco": 179.0,
-   "cupom": "MELIB5",
-   "quando": "2026-12-06T21:35:51.570553-03:00",
-   "msg_grupo": 150,
-   "foto": true,
-   "texto_tg": "🐀 <b>Roí o preço dessa até o osso!</b>\n\n<b>Whey Protein Vitafor Fort 3W 900g</b>\nPor <b>R$ 179,00</b>\n💪 R$ 5,97 a dose\n🏷️ Usa o cupom <b>MELIB5</b> no carrinho\n\n🛒 Mercado Livre\n👉 https://www.mercadolivre.com.br/whey-fort-3w-900g-protein-sabor-baunilha-vitafor/p/MLB22336595?matt_tool=33947032&amp;matt_word=mariodavisaraiva\n<i>Anúncio</i>",
-   "manual": false,
-   "checado": "2026-12-07T11:04:47.888341-03:00",
-   "esgotado": true
-  },
-  "3299085": {
-   "titulo": "Creatina Monohidratada 500g Pouch Growth Supplements",
-   "slug": "creatina-monohidratada-500g-pouch-growth-supplements-3299085",
-   "loja": "amazon",
-   "grupo": "suplementos",
-   "preco": 69.9,
-   "cupom": null,
-   "quando": "2026-12-06T22:39:22.968952-03:00",
-   "msg_grupo": 152,
-   "foto": true,
-   "texto_tg": "🐀 <b>Saí do buraco só pra te mostrar essa!</b>\n\n<b>Creatina Monohidratada 500g Pouch Growth Supplements</b>\nPor <b>R$ 69,90</b>\n💪 R$ 0,42 a dose\n\n🛒 Amazon\n👉 https://www.amazon.com.br/dp/B0HDFV9XDD?tag=ratodepromoof-20\n<i>Anúncio</i>",
-   "manual": false,
-   "checado": "2026-12-09T20:04:57.859587-03:00"
-  },
   "3299160": {
    "titulo": "Whey Protein Concentrado 1kg Dark Lab",
    "slug": "whey-protein-concentrado-1kg-dark-lab-3299160",
@@ -3006,14 +2948,6 @@
  },
  "produtos": {},
  "dias": {
-  "2026-12-14": {
-   "total": 20,
-   "shopee": 0,
-   "cupons": 0,
-   "suplementos": 11,
-   "fitness": 6,
-   "academia": 3
-  },
   "2026-12-15": {
    "total": 0,
    "shopee": 0,
