@@ -1,63 +1,5 @@
 {
  "postados": {
-  "3313302": {
-   "titulo": "Creatina Monohidratada 1kg 100% Pura - Dark Lab",
-   "slug": "creatina-monohidratada-1kg-100-pura-dark-lab-3313302",
-   "loja": "mercado-livre",
-   "grupo": "suplementos",
-   "preco": 63.12,
-   "cupom": "MELISUPERCLUB",
-   "quando": "2026-12-11T08:32:42.517842-03:00",
-   "msg_grupo": 301,
-   "foto": true,
-   "texto_tg": "🐀 <b>Essa aqui o Rato não deixa passar!</b>\n\n<b>Creatina Monohidratada 1kg 100% Pura - Dark Lab</b>\nPor <b>R$ 63,12</b>\n💪 R$ 0,19 a dose\n📉 Dose baratinha, do jeito que rato gosta\n🏷️ Usa o cupom <b>MELISUPERCLUB</b> no carrinho\n\n🛒 Mercado Livre\n👉 https://www.mercadolivre.com.br/creatina-monohidratada-1kg-100-pura-dark-lab/p/MLB25929487?matt_tool=33947032&amp;matt_word=mariodavisaraiva\n<i>Anúncio</i>",
-   "manual": false,
-   "checado": "2026-12-14T08:05:15.916724-03:00"
-  },
-  "3313341": {
-   "titulo": "Relógio inteligente Samsung Galaxy Watch8 (bluetooth, 44 mm) preto grafite",
-   "slug": "relogio-inteligente-samsung-galaxy-watch8-bluetooth-44-mm-preto-grafite-3313341",
-   "loja": "mercado-livre",
-   "grupo": "academia",
-   "preco": 917.15,
-   "cupom": "15OFFWATCH",
-   "quando": "2026-12-11T08:52:45.975757-03:00",
-   "msg_grupo": 302,
-   "foto": true,
-   "texto_tg": "🐀 <b>Cheiro de oferta boa no ar!</b>\n\n<b>Relógio inteligente Samsung Galaxy Watch8 (bluetooth, 44 mm) preto…</b>\nPor <b>R$ 917,15</b>\n🏷️ Usa o cupom <b>15OFFWATCH</b> no carrinho\n\n🛒 Mercado Livre\n👉 https://www.mercadolivre.com.br/relogio-inteligente-samsung-galaxy-watch8-bluetooth-44-mm-preto-grafite-preto-milanes-preto-preto/p/MLB62892112?matt_tool=33947032&amp;matt_word=mariodavisaraiva\n<i>Anúncio</i>",
-   "manual": false,
-   "checado": "2026-12-14T08:05:15.916724-03:00"
-  },
-  "3314174": {
-   "titulo": "Tênis Nike Air Max Alpha Trainer 6 Masculino",
-   "slug": "tenis-nike-air-max-alpha-trainer-6-masculino-3314174",
-   "loja": "mercado-livre",
-   "grupo": "fitness",
-   "preco": 379.0,
-   "cupom": "FRMELI",
-   "quando": "2026-12-11T09:59:37.609641-03:00",
-   "msg_grupo": 304,
-   "foto": true,
-   "texto_tg": "🐀 <b>Olha o que eu achei escondido no Mercado Livre!</b>\n\n<b>Tênis Nike Air Max Alpha Trainer 6 Masculino</b>\nPor <b>R$ 379,00</b>\n🏷️ Usa o cupom <b>FRMELI</b> no carrinho\n\n🛒 Mercado Livre\n👉 https://www.mercadolivre.com.br/tenis-nike-air-max-alpha-trainer-6-masculino/up/MLBU4136121006?pdp_filters=item_id%3AMLB4796500449&amp;matt_tool=33947032&amp;matt_word=mariodavisaraiva\n<i>Anúncio</i>",
-   "manual": false,
-   "checado": "2026-12-11T14:50:13.582133-03:00",
-   "esgotado": true
-  },
-  "3311802": {
-   "titulo": "Creatine Turbo – Sem Sabor - Pote 300g - Black Skull - Suplementação Para Treino, Performance, Ganho Muscular, Hipertrofia, Força E Resistência",
-   "slug": "creatine-turbo-sem-sabor-pote-300g-black-skull-suplementacao-para-treino-performance-ganho-muscular-hipertrofia-forca-e-resistencia-3311802",
-   "loja": "amazon",
-   "grupo": "suplementos",
-   "preco": 25.09,
-   "cupom": null,
-   "quando": "2026-12-11T10:19:40.769510-03:00",
-   "msg_grupo": 305,
-   "foto": true,
-   "texto_tg": "🐀 <b>Saí do buraco só pra te mostrar essa!</b>\n\n<b>Creatine Turbo – Sem Sabor - Pote 300g - Black Skull - Suplementação…</b>\nPor <b>R$ 25,09</b>\n💪 R$ 0,25 a dose\n📉 Dose baratinha, do jeito que rato gosta\n\n🛒 Amazon\n👉 https://www.amazon.com.br/dp/B087WLJH8Y?tag=ratodepromoof-20\n<i>Anúncio</i>",
-   "manual": false,
-   "checado": "2026-12-14T03:32:11.425715-03:00",
-   "esgotado": true
-  },
   "3314106": {
    "titulo": "Creatina Monohidratada Nutrata 300g Refil Em Pó Pura",
    "slug": "creatina-monohidratada-nutrata-300g-refil-em-po-pura-3314106",
@@ -1616,6 +1558,14 @@
    "academia": 0
   },
   "2026-12-25": {
+   "total": 0,
+   "shopee": 0,
+   "cupons": 0,
+   "suplementos": 0,
+   "fitness": 0,
+   "academia": 0
+  },
+  "2026-12-26": {
    "total": 0,
    "shopee": 0,
    "cupons": 0,
