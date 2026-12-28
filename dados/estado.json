@@ -1,35 +1,5 @@
 {
  "postados": {
-  "3321472": {
-   "titulo": "Whey Protein Fort 3W Vitafor 900g",
-   "slug": "whey-protein-fort-3w-vitafor-900g-3321472",
-   "loja": "mercado-livre",
-   "grupo": "suplementos",
-   "preco": 166.24,
-   "cupom": "MELHORESOFERTAS",
-   "quando": "2026-12-12T21:20:10.751331-03:00",
-   "msg_grupo": 370,
-   "foto": true,
-   "texto_tg": "🐀 <b>Roí o preço dessa até o osso!</b>\n\n<b>Whey Protein Fort 3W Vitafor 900g</b>\nPor <b>R$ 166,24</b>\n💪 R$ 5,54 a dose\n🏷️ Usa o cupom <b>MELHORESOFERTAS</b> no carrinho\n\n🛒 Mercado Livre\n👉 https://www.mercadolivre.com.br/suplemento-vitafor-whey-fort-3w-sabor-pacoca-pote-900g/p/MLB25301031?matt_tool=33947032&amp;matt_word=mariodavisaraiva\n<i>Anúncio</i>",
-   "manual": false,
-   "checado": "2026-12-13T02:59:14.828275-03:00",
-   "esgotado": true
-  },
-  "3322028": {
-   "titulo": "Tênis Feminino Puma Court Lally Bdp",
-   "slug": "tenis-feminino-puma-court-lally-bdp-3322028",
-   "loja": "mercado-livre",
-   "grupo": "fitness",
-   "preco": 162.99,
-   "cupom": null,
-   "quando": "2026-12-12T21:40:15.105874-03:00",
-   "msg_grupo": 371,
-   "foto": true,
-   "texto_tg": "🐀 <b>Essa aqui o Rato não deixa passar!</b>\n\n<b>Tênis Feminino Puma Court Lally Bdp</b>\nPor <b>R$ 162,99</b>\n📉 Quase no menor preço que eu já vi\n🏷️ Testa o cupom <b>ECONOMIZE</b> no carrinho, que pode baixar mais\n\n🛒 Mercado Livre\n👉 https://produto.mercadolivre.com.br/MLB-5318175756-tnis-feminino-puma-court-lally-bdp-confortavel-duravel-_JM?matt_tool=33947032&amp;matt_word=mariodavisaraiva\n<i>Anúncio</i>",
-   "manual": false,
-   "checado": "2026-12-13T10:20:02.634983-03:00",
-   "esgotado": true
-  },
   "3322775": {
    "titulo": "Kit 2 Creatina Monohidratada Soldiers Nutrition 600g",
    "slug": "kit-2-creatina-monohidratada-soldiers-nutrition-600g-3322775",
@@ -641,17 +611,6 @@
   }
  },
  "cupons": {
-  "72863": {
-   "id": "72863",
-   "titulo": "Use o cupom Amazon e ganhe R$ 15 OFF em todo o site",
-   "cupom": "SONHOBLACK15",
-   "loja_param": "amazon",
-   "ate": null,
-   "quando": "2026-11-27T21:38:54.626775-03:00",
-   "msg_grupo": 43,
-   "foto": false,
-   "texto_tg": "🐀 <b>Achei cupom na Amazon!</b>\n\n<b>R$ 15 OFF</b>: Use o cupom Amazon e ganhe R$ 15 OFF em todo o site\n🏷️ Código: <b>SONHOBLACK15</b>\n\n👉 https://www.amazon.com.br/?tag=ratodepromoof-20"
-  },
   "73043": {
    "id": "73043",
    "titulo": "Mercado Livre: cupom de 10% OFF em Moda acima de R$ 79",
@@ -877,14 +836,6 @@
  },
  "produtos": {},
  "dias": {
-  "2026-12-20": {
-   "total": 0,
-   "shopee": 0,
-   "cupons": 0,
-   "suplementos": 0,
-   "fitness": 0,
-   "academia": 0
-  },
   "2026-12-21": {
    "total": 0,
    "shopee": 0,
@@ -944,20 +895,6 @@
  },
  "telegram_offset": 219991967,
  "termometro": {
-  "2026-11-17": {
-   "creatina": {
-    "dose": 0.2159,
-    "titulo": "Creatina monohidratada soldiers nutrition 1200g",
-    "preco": 86.35,
-    "loja": "Amazon"
-   },
-   "whey": {
-    "dose": 5.0667,
-    "titulo": "100% Whey Concentrado 450g Growth Supplements",
-    "preco": 76.0,
-    "loja": "Mercado Livre"
-   }
-  },
   "2026-11-18": {
    "creatina": {
     "dose": 0.1686,
