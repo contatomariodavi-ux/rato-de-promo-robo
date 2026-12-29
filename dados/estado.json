@@ -509,14 +509,6 @@
  },
  "produtos": {},
  "dias": {
-  "2026-12-21": {
-   "total": 0,
-   "shopee": 0,
-   "cupons": 0,
-   "suplementos": 0,
-   "fitness": 0,
-   "academia": 0
-  },
   "2026-12-22": {
    "total": 0,
    "shopee": 0,
@@ -576,20 +568,6 @@
  },
  "telegram_offset": 219991967,
  "termometro": {
-  "2026-11-18": {
-   "creatina": {
-    "dose": 0.1686,
-    "titulo": "Creatine Turbo 500g Refil Black Skull Usa Sem Sabor",
-    "preco": 28.1,
-    "loja": "Mercado Livre"
-   },
-   "whey": {
-    "dose": 2.34,
-    "titulo": "Whey Pro Max Titanium 1kg Chocolate",
-    "preco": 78.0,
-    "loja": "Mercado Livre"
-   }
-  },
   "2026-11-19": {
    "creatina": {
     "dose": 0.1686,
