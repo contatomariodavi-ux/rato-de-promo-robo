@@ -226,14 +226,6 @@
  },
  "produtos": {},
  "dias": {
-  "2026-12-22": {
-   "total": 0,
-   "shopee": 0,
-   "cupons": 0,
-   "suplementos": 0,
-   "fitness": 0,
-   "academia": 0
-  },
   "2026-12-23": {
    "total": 0,
    "shopee": 0,
@@ -293,20 +285,6 @@
  },
  "telegram_offset": 219991967,
  "termometro": {
-  "2026-11-19": {
-   "creatina": {
-    "dose": 0.1686,
-    "titulo": "Creatine Turbo 500g Refil Black Skull Usa Sem Sabor",
-    "preco": 28.1,
-    "loja": "Mercado Livre"
-   },
-   "whey": {
-    "dose": 2.63,
-    "titulo": "Proteína Dark Lab One Whey Em Pó Sabor Chocolate X 900g",
-    "preco": 78.9,
-    "loja": "Mercado Livre"
-   }
-  },
   "2026-11-20": {
    "creatina": {
     "dose": 0.1724,
