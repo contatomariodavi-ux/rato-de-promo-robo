@@ -226,14 +226,6 @@
  },
  "produtos": {},
  "dias": {
-  "2026-12-23": {
-   "total": 0,
-   "shopee": 0,
-   "cupons": 0,
-   "suplementos": 0,
-   "fitness": 0,
-   "academia": 0
-  },
   "2026-12-24": {
    "total": 0,
    "shopee": 0,
@@ -293,20 +285,6 @@
  },
  "telegram_offset": 219991967,
  "termometro": {
-  "2026-11-20": {
-   "creatina": {
-    "dose": 0.1724,
-    "titulo": "Creatina 1kg Suplemento Monohidratada - Soldiers Nutrition",
-    "preco": 57.45,
-    "loja": "Amazon"
-   },
-   "whey": {
-    "dose": 1.375,
-    "titulo": "Whey Protein Em Pó Integralmedica Nutriwhey, Baunilha, 1,2kg",
-    "preco": 55.0,
-    "loja": "Amazon"
-   }
-  },
   "2026-11-21": {
    "creatina": {
     "dose": 0.1724,
