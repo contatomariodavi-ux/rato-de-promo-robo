@@ -1,18 +1,6 @@
 {
  "postados": {},
  "cupons": {
-  "73043": {
-   "id": "73043",
-   "titulo": "Mercado Livre: cupom de 10% OFF em Moda acima de R$ 79",
-   "cupom": "MODODIVA",
-   "loja_param": "mercado-livre",
-   "ate": "2026-12-06T23:59:59-0300",
-   "quando": "2026-12-01T10:06:55.649627-03:00",
-   "msg_grupo": 53,
-   "foto": false,
-   "texto_tg": "🐀 <b>Achei cupom no Mercado Livre!</b>\n\n<b>10% OFF</b>: Mercado Livre: cupom de 10% OFF em Moda acima de R$ 79\n🏷️ Código: <b>MODODIVA</b>\n⏰ Vale até 06/12 às 23h59\n\n👉 https://meli.la/2sjdQAq",
-   "esgotado": true
-  },
   "73085": {
    "id": "73085",
    "titulo": "Mercado Livre: cupom de 30% OFF em Esportes, Saúde e mais",
