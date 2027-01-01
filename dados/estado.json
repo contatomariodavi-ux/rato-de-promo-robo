@@ -214,14 +214,6 @@
  },
  "produtos": {},
  "dias": {
-  "2026-12-24": {
-   "total": 0,
-   "shopee": 0,
-   "cupons": 0,
-   "suplementos": 0,
-   "fitness": 0,
-   "academia": 0
-  },
   "2026-12-25": {
    "total": 0,
    "shopee": 0,
@@ -281,20 +273,6 @@
  },
  "telegram_offset": 219991967,
  "termometro": {
-  "2026-11-21": {
-   "creatina": {
-    "dose": 0.1724,
-    "titulo": "Creatina 1kg Suplemento Monohidratada - Soldiers Nutrition",
-    "preco": 57.45,
-    "loja": "Amazon"
-   },
-   "whey": {
-    "dose": 4.9833,
-    "titulo": "Whey Protein Concentrado Chocolate Refil 1.8kg Dux",
-    "preco": 299.0,
-    "loja": "Amazon"
-   }
-  },
   "2026-11-22": {
    "creatina": {
     "dose": 0.1724,
