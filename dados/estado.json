@@ -181,14 +181,6 @@
  },
  "produtos": {},
  "dias": {
-  "2026-12-25": {
-   "total": 0,
-   "shopee": 0,
-   "cupons": 0,
-   "suplementos": 0,
-   "fitness": 0,
-   "academia": 0
-  },
   "2026-12-26": {
    "total": 0,
    "shopee": 0,
@@ -248,20 +240,6 @@
  },
  "telegram_offset": 219991967,
  "termometro": {
-  "2026-11-22": {
-   "creatina": {
-    "dose": 0.1724,
-    "titulo": "Creatina 1kg Suplemento Monohidratada - Soldiers Nutrition",
-    "preco": 57.45,
-    "loja": "Amazon"
-   },
-   "whey": {
-    "dose": 5.28,
-    "titulo": "Fresh Whey Dux Nutrition Pistache E Chocolate Branco X 450g",
-    "preco": 79.2,
-    "loja": "Mercado Livre"
-   }
-  },
   "2026-11-23": {
    "creatina": {
     "dose": 0.1776,
